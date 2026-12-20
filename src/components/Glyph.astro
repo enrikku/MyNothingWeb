@@ -1,0 +1,21 @@
+---
+import { SIZE, glyph, type GlyphName } from '../data/glyphs';
+
+interface Props {
+  name: GlyphName;
+  /** Enseña también los puntos apagados. */
+  grid?: boolean;
+  class?: string;
+}
+
+const { name, grid = false, class: className } = Astro.props;
+const dots = [...glyph(name)].map((kind, i) => ({ kind, x: i % SIZE, y: Math.floor(i / SIZE) }));
+---
+
+<svg class:list={['glyph', className]} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
+  {
+    dots
+      .filter(({ kind }) => grid || kind !== '.')
+      .map(({ kind, x, y }) => <circle cx={x + 0.5} cy={y + 0.5} r="0.38" data-kind={kind} />)
+  }
+</svg>

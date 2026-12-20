@@ -1,0 +1,30 @@
+{
+  "explorer": {
+    "file": "explorer-0.1.0.apk",
+    "version": "0.1.0",
+    "bytes": 9537239,
+    "sha256": "89c3cf28cb5d405f5c25b437c4e269263d364e3a2362d75bc0f65569f0bf135b",
+    "date": "2026-12-20"
+  },
+  "lectio": {
+    "file": "lectio-0.1.0.apk",
+    "version": "0.1.0",
+    "bytes": 27726314,
+    "sha256": "385e58535c053763b5e6ebeaa8d09f7ff484b2302050d1fd80e499fb4abe364a",
+    "date": "2026-12-20"
+  },
+  "gastos": {
+    "file": "gastos-0.1.0.apk",
+    "version": "0.1.0",
+    "bytes": 5140020,
+    "sha256": "08a7a910a3f9c05e2e27fa9cde189a81971eb1e301f62ee9818312f88482ae1d",
+    "date": "2026-12-20"
+  },
+  "iconpack": {
+    "file": "rojo-nothing-0.1.0.apk",
+    "version": "0.1.0",
+    "bytes": 2651676,
+    "sha256": "d1e6078568786f82c62150469286fab5fe5bad2d8067d3b1923171241bf02a0e",
+    "date": "2026-12-20"
+  }
+}

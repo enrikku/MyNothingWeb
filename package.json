@@ -1,0 +1,14 @@
+{
+  "name": "mynothing-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "apks": "node scripts/apks.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

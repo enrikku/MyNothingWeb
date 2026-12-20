@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Los APK los pone `npm run apks`: no se guardan en git.
+public/apk/

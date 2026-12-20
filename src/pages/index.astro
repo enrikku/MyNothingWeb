@@ -1,0 +1,329 @@
+---
+import '../styles/global.css';
+import AppPanel from '../components/AppPanel.astro';
+import Command from '../components/Command.astro';
+import Glyph from '../components/Glyph.astro';
+import { apps, release, url } from '../data/apps';
+import { glyph } from '../data/glyphs';
+
+const gastos = release('gastos');
+const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyNothing: apps para Android</title>
+    <meta name="description" content="Descarga Explorer, Lectio, Gastos y Rojo Nothing para Android 12 o posterior." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="intro">
+          <h1>MyNothing</h1>
+          <p>Cuatro apps para Android 12 o posterior. Elige una y descarga su APK.</p>
+          <nav aria-label="Apps" data-shapes={JSON.stringify(shapes)}>
+            {
+              apps.map((app) => (
+                <a href={`#${app.id}`} data-app={app.id}>
+                  {app.name}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+        <Glyph name="explorer" grid class="display" />
+      </header>
+
+      <section class="apps" aria-label="Descargas">
+        {apps.map((app) => <AppPanel app={app} />)}
+      </section>
+
+      <section class="guide">
+        <div>
+          <h2>Instalar desde el móvil</h2>
+          <p class="lead">Explorer, Lectio y Rojo Nothing.</p>
+        </div>
+        <ol>
+          <li>
+            <h3>Descarga el APK</h3>
+            <p>Abre esta página en el móvil y pulsa el botón de la app.</p>
+          </li>
+          <li>
+            <h3>Ábrelo</h3>
+            <p>La primera vez, Android pide permitir que el navegador instale apps. Actívalo y vuelve atrás.</p>
+          </li>
+          <li>
+            <h3>Instala</h3>
+            <p>Play Protect puede avisar de que no conoce la app: no está en Google Play.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="guide" id="adb">
+        <div>
+          <h2>Gastos, por ADB</h2>
+          <p class="lead">
+            Gastos lee las notificaciones de Google Wallet para apuntar los pagos. Android bloquea ese permiso en las apps instaladas
+            desde el navegador, pero no en las que se instalan desde el ordenador con ADB.
+          </p>
+        </div>
+        <ol>
+          <li>
+            <h3>Activa la depuración USB</h3>
+            <p>
+              En <em>Ajustes › Información del teléfono</em>, pulsa siete veces <em>Número de compilación</em>. Después, en{' '}
+              <em>Sistema › Opciones para desarrolladores</em>, activa <em>Depuración USB</em>.
+            </p>
+          </li>
+          <li>
+            <h3>Prepara el ordenador</h3>
+            <p>
+              Descarga las <a href="https://developer.android.com/tools/releases/platform-tools">herramientas de Android</a> y descomprímelas.
+              Guarda <a href={url(`apk/${gastos.file}`)} download>{gastos.file}</a> en esa misma carpeta y abre allí un terminal.
+            </p>
+          </li>
+          <li>
+            <h3>Conecta el móvil</h3>
+            <p>Acepta el aviso que sale en su pantalla. Tiene que aparecer en la lista como <code>device</code>.</p>
+            <Command text="adb devices" />
+          </li>
+          <li>
+            <h3>Instala Gastos</h3>
+            <p>Si ya la tenías instalada desde el navegador, espera a que sincronice y desinstálala antes.</p>
+            <Command text={`adb install -r ${gastos.file}`} />
+            <p class="small">En PowerShell, y en macOS o Linux, escribe <code>./adb</code> en lugar de <code>adb</code>.</p>
+          </li>
+          <li>
+            <h3>Da el permiso</h3>
+            <p>
+              En Gastos, abre <em>Ajustes › Pagos con el móvil</em> y activa <em>Detectar los pagos de Google Wallet</em>. Ya puedes desactivar
+              la depuración USB.
+            </p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>Proyecto personal, sin relación con Nothing Technology.</p>
+    </footer>
+
+    <p class="status" role="status"></p>
+
+    <script>
+      // Pantalla de puntos: al abrir enseña una vez cada app y después sigue al ratón o al teclado.
+      const nav = document.querySelector<HTMLElement>('nav[data-shapes]')!;
+      const shapes: Record<string, string> = JSON.parse(nav.dataset.shapes!);
+      const links = [...nav.querySelectorAll<HTMLElement>('[data-app]')];
+      const dots = [...document.querySelectorAll<SVGCircleElement>('.display circle')];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer: number | undefined;
+
+      function show(app: string) {
+        const shape = shapes[app];
+        const red = shape.indexOf('@');
+        dots.forEach((dot, i) => {
+          const distance = Math.hypot((i % 15) - (red % 15), Math.floor(i / 15) - Math.floor(red / 15));
+          dot.style.transitionDelay = still ? '0ms' : `${Math.round(distance * 22)}ms`;
+          dot.dataset.kind = shape[i];
+        });
+        links.forEach((link) => link.classList.toggle('current', link.dataset.app === app));
+      }
+
+      links.forEach((link) =>
+        ['pointerenter', 'focus'].forEach((event) =>
+          link.addEventListener(event, () => {
+            clearInterval(timer);
+            show(link.dataset.app!);
+          }),
+        ),
+      );
+
+      const apps = Object.keys(shapes);
+      show(apps[0]);
+      if (!still) {
+        let next = 1;
+        timer = window.setInterval(() => {
+          show(apps[next % apps.length]);
+          if (next++ === apps.length) clearInterval(timer);
+        }, 1200);
+      }
+
+      const status = document.querySelector('.status')!;
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) =>
+        button.addEventListener('click', async () => {
+          let text = 'Copiado';
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy!);
+          } catch {
+            // Sin permiso o sin HTTPS: se deja seleccionado para copiarlo a mano.
+            getSelection()?.selectAllChildren(button.previousElementSibling!);
+            text = 'Seleccionado';
+          }
+          button.textContent = status.textContent = text;
+          setTimeout(() => (button.textContent = 'Copiar'), 2000);
+        }),
+      );
+    </script>
+  </body>
+</html>
+
+<style>
+  main,
+  footer {
+    width: min(100% - 40px, 1240px);
+    margin-inline: auto;
+  }
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: center;
+    gap: var(--xxl);
+    padding-block: clamp(40px, 8vw, 88px);
+  }
+  h1 {
+    font: 900 clamp(3rem, 9vw, 6.75rem) / 0.95 var(--dots);
+  }
+  .intro > p {
+    max-width: 30ch;
+    margin-top: var(--lg);
+    color: var(--muted);
+    font-size: 1.25rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sm);
+    margin-top: var(--xl);
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid var(--control);
+    border-radius: 99px;
+    text-decoration: none;
+    transition:
+      background 220ms,
+      color 220ms;
+  }
+  nav a.current {
+    background: var(--text);
+    color: var(--background);
+  }
+  header :global(.display) {
+    width: 100%;
+  }
+  header :global(.display circle) {
+    transition: fill 220ms;
+  }
+  .apps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--md);
+  }
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--xxl);
+    padding-top: clamp(64px, 10vw, 112px);
+  }
+  h2 {
+    font: 900 clamp(2rem, 4vw, 2.75rem) / 1.1 var(--dots);
+    text-wrap: balance;
+  }
+  .lead {
+    max-width: 40ch;
+    margin-top: var(--md);
+    color: var(--muted);
+    font-size: 1.125rem;
+    text-wrap: pretty;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  li {
+    position: relative;
+    padding: 0 0 var(--xl) 64px;
+    counter-increment: step;
+  }
+  li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.1em;
+    font: 900 2rem/1 var(--dots);
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  li h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  li p {
+    max-width: 62ch;
+    margin-top: var(--xs);
+    color: var(--muted);
+  }
+  li em {
+    color: var(--text);
+    font-style: normal;
+  }
+  li a {
+    color: var(--text);
+  }
+  li code {
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.9375em;
+  }
+  li .small {
+    margin-top: var(--sm);
+    font-size: 0.9375rem;
+  }
+  footer {
+    margin-top: clamp(64px, 10vw, 112px);
+    padding-block: var(--lg) var(--xl);
+    border-top: 1px solid var(--outline);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @media (max-width: 1100px) {
+    .apps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 800px) {
+    header,
+    .guide {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--xl);
+    }
+    header :global(.display) {
+      width: min(100%, 17rem);
+      order: -1;
+    }
+    li {
+      padding-left: 44px;
+    }
+  }
+</style>

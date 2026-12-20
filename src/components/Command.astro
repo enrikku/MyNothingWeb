@@ -1,0 +1,45 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="command">
+  <code>{text}</code>
+  <button type="button" data-copy={text}>Copiar</button>
+</div>
+
+<style>
+  .command {
+    display: flex;
+    align-items: center;
+    gap: var(--md);
+    margin-top: var(--sm);
+    padding: var(--sm) var(--sm) var(--sm) var(--md);
+    border-radius: 14px;
+    background: var(--surface-high);
+  }
+  code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    font: 400 0.9375rem/1.6 var(--mono);
+  }
+  button {
+    min-height: 44px;
+    padding: 0 var(--md);
+    border: 1px solid var(--control);
+    border-radius: 99px;
+    background: none;
+    color: var(--text);
+    font: 500 0.875rem var(--sans);
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--text);
+    color: var(--background);
+  }
+</style>
