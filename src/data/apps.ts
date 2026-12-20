@@ -3,6 +3,7 @@ import explorer from '../assets/shots/explorer.png';
 import gastos from '../assets/shots/gastos.png';
 import iconpack from '../assets/shots/iconpack.png';
 import lectio from '../assets/shots/lectio.png';
+import vinilo from '../assets/shots/vinilo.png';
 import type { GlyphName } from './glyphs';
 import releases from './releases.json';
 
@@ -59,6 +60,19 @@ export const apps: App[] = [
     alt: 'Resumen de Gastos: total de diciembre, últimos meses y reparto por categorías.',
     adb: true,
     note: 'Al abrirla pide la URL y la clave publicable de un proyecto de Supabase. Sin eso no funciona.',
+  },
+  {
+    id: 'vinilo',
+    name: 'Vinilo',
+    summary: 'La música guardada en el móvil, sin cuentas ni Internet.',
+    features: [
+      'Álbumes, artistas, carpetas y listas',
+      'Ecualizador y temporizador',
+      'Letras de archivos .lrc o del propio MP3',
+      'Widget y controles en la pantalla de bloqueo',
+    ],
+    shot: vinilo,
+    alt: 'Biblioteca de Vinilo con ocho canciones de tres álbumes; suena Calle mojada.',
   },
   {
     id: 'iconpack',

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const root = join(web, '..');
-const apps = ['explorer', 'lectio', 'gastos', 'iconpack'];
+const apps = ['explorer', 'lectio', 'gastos', 'vinilo', 'iconpack'];
 const windows = process.platform === 'win32';
 
 if (!process.argv.includes('--copy')) {
