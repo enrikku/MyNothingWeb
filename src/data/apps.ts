@@ -63,16 +63,16 @@ export const apps: App[] = [
   {
     id: 'iconpack',
     name: 'Rojo Nothing',
-    summary: 'Paquete de iconos en negro, blanco y rojo para launchers de Android.',
+    summary: 'Iconos en negro, blanco y rojo para todas las apps de tu móvil.',
     features: [
-      'Dibujos propios, sin logotipos',
-      'Círculo de fondo para el resto',
+      'Un icono para cada app instalada',
+      'El de Lux Nothing, si lo tienes',
+      'El resto, creados en el móvil',
       'Se aplica desde la propia app',
-      'Lista de las apps sin icono',
     ],
     shot: iconpack,
-    alt: 'Rojo Nothing con los iconos de las apps de MyNothing y de comunicación.',
-    note: 'Esta versión lleva 57 iconos genéricos. La que cubre todas tus apps se genera desde el ordenador con el móvil conectado.',
+    alt: 'Rojo Nothing con los iconos de las apps de MyNothing.',
+    note: 'Los iconos se crean en tu móvil y se instalan como una app aparte, así que Android te pedirá permitir que Rojo Nothing instale apps.',
   },
 ];
 
