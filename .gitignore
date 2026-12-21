@@ -1,3 +1,11 @@
 node_modules/
 dist/
 .astro/
+
+# Secretos: nunca al repositorio
+.env*
+keystore.properties
+*.jks
+*.keystore
+supabase.json
+.vercel/

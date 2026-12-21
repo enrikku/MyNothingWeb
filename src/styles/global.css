@@ -1,4 +1,4 @@
-/* Los mismos tokens que core:designsystem (docs/design-system.md). Doto lleva fijados los puntos redondos (eje ROND a 100). */
+/* Los mismos tokens que core:designsystem (docs/design-system.md, en el repositorio MyNothing). Doto lleva fijados los puntos redondos (eje ROND a 100). */
 @font-face {
   font-family: Doto;
   src: url('/fonts/doto.woff2') format('woff2');

@@ -1,15 +1,19 @@
 // Compila los APK firmados, los deja en public/apk y anota versión, tamaño y huella en src/data/releases.json.
-// Con --copy usa los que ya estén compilados.
+// Con --copy usa los que ya estén compilados. El proyecto de las apps se busca en ../MyNothing, o donde diga MYNOTHING_DIR.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
-const root = join(web, '..');
+const root = resolve(process.env.MYNOTHING_DIR ?? join(web, '..', 'MyNothing'));
 const apps = ['explorer', 'lectio', 'gastos', 'vinilo', 'iconpack'];
 const windows = process.platform === 'win32';
+
+if (!existsSync(join(root, 'settings.gradle.kts'))) {
+  throw new Error(`No encuentro el proyecto de las apps en ${root}: indica su carpeta en MYNOTHING_DIR`);
+}
 
 if (!process.argv.includes('--copy')) {
   const tasks = apps.map((app) => `:apps:${app}:assembleRelease`);
