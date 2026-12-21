@@ -130,6 +130,25 @@ export const apps: App[] = [
     needs: 'Necesita una cuenta Premium de Spotify y un móvil de 64 bits (arm64). Descargar de YouTube va contra sus condiciones: úsala solo con música que tengas derecho a copiar.',
   },
   {
+    id: 'criba',
+    slug: 'criba',
+    name: 'Criba',
+    summary: 'Limpia la galería: pasa tus fotos de una en una y decide cuáles se quedan.',
+    features: [
+      { title: 'A un lado o al otro', text: 'Desliza a la izquierda para descartar y a la derecha para conservar. También hay botones, y puedes deshacer.' },
+      { title: 'Mes a mes', text: 'Mira cuánto ocupa cada mes y cuánto te queda por revisar. Al volver, sigues por donde ibas.' },
+      { title: 'Fotos parecidas', text: 'Junta las ráfagas y las fotos repetidas, y propone quedarte con la más nítida.' },
+      { title: 'Al azar', text: 'Veinte fotos o vídeos de cualquier fecha, para un rato suelto.' },
+      { title: 'Nada se borra sin querer', text: 'Repasas lo descartado antes de mandarlo a la papelera de Android, que lo guarda 30 días. Todo ocurre en el móvil, sin Internet.' },
+    ],
+    shots: [
+      { image: shot('criba'), caption: 'Por meses', alt: 'Inicio de Criba: espacio recuperado, modos Al azar y Parecidas, y los meses con lo que ocupa cada uno.' },
+      { image: shot('criba-revisar'), caption: 'Revisar', alt: 'Una foto deslizándose a la izquierda, con la etiqueta Descartar.' },
+      { image: shot('criba-parecidas'), caption: 'Parecidas', alt: 'Fotos casi iguales agrupadas, con la más nítida marcada para conservar.' },
+      { image: shot('criba-descartadas'), caption: 'Descartadas', alt: 'Las fotos descartadas en cuadrícula y el botón para mandarlas a la papelera.' },
+    ],
+  },
+  {
     id: 'iconpack',
     slug: 'lacre',
     name: 'Lacre',
