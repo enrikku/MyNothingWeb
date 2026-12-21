@@ -1,4 +1,4 @@
-// Compila los APK firmados, los deja en public/apk y anota versión, tamaño y huella en src/data/releases.json.
+// Compila los APK firmados, los deja en la carpeta apk y anota versión, tamaño y huella en src/data/releases.json.
 // Con nombres (npm run apks -- criba) solo cambia esas apps y deja las demás como están.
 // Con --copy usa los que ya estén compilados. El proyecto de las apps se busca en ../MyNothing, o donde diga MYNOTHING_DIR.
 import { execFileSync } from 'node:child_process';
@@ -29,7 +29,7 @@ if (!process.argv.includes('--copy')) {
   });
 }
 
-const target = join(web, 'public', 'apk');
+const target = join(web, 'apk');
 const list = join(web, 'src', 'data', 'releases.json');
 const previous = chosen.length > 0 ? JSON.parse(readFileSync(list, 'utf8')) : {};
 if (chosen.length === 0) rmSync(target, { recursive: true, force: true });

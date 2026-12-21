@@ -181,6 +181,10 @@ export const release = (id: GlyphName) => (releases as Partial<Record<GlyphName,
 /** Sin ningún APK, la página presenta las apps y no habla de descargar ni de instalar. */
 export const hasDownloads = Object.keys(releases).length > 0;
 
+/** Los APK están en GitHub Releases: en git, cada versión pesaría para siempre. */
+export const download = ({ version, file }: Release) =>
+  `https://github.com/enrikku/MyNothingWeb/releases/download/v${version}/${file}`;
+
 export const url = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 
 export const megabytes = (bytes: number) =>

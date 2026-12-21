@@ -5,7 +5,7 @@ import Glyph from '../components/Glyph.astro';
 import InstallGuide from '../components/InstallGuide.astro';
 import SurcoSetup from '../components/SurcoSetup.astro';
 import Base from '../layouts/Base.astro';
-import { apps, megabytes, release, url, type App } from '../data/apps';
+import { apps, download, megabytes, release, url, type App } from '../data/apps';
 
 export const getStaticPaths = () => apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
 
@@ -30,7 +30,7 @@ const apk = release(app.id);
         apk && (
           <>
             <p class="actions">
-              <a class="button" href={url(`apk/${apk.file}`)} download>
+              <a class="button" href={download(apk)}>
                 Descargar {app.name}
               </a>
               {app.id === 'gastos' && <a href="#supabase">Cómo ponerla en marcha</a>}

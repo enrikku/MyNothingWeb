@@ -1,5 +1,5 @@
 ---
-import { release, url, type App } from '../data/apps';
+import { download, release, type App } from '../data/apps';
 import Command from './Command.astro';
 
 interface Props {
@@ -36,7 +36,7 @@ const apk = release(app.id)!;
           <h3>Prepara el ordenador</h3>
           <p>
             Descarga las <a href="https://developer.android.com/tools/releases/platform-tools">herramientas de Android</a> y descomprímelas. Guarda{' '}
-            <a href={url(`apk/${apk.file}`)} download>
+            <a href={download(apk)}>
               {apk.file}
             </a>{' '}
             en esa misma carpeta y abre allí un terminal.

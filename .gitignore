@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .astro/
+# Los APK van en GitHub Releases
+/apk/
 
 # Secretos: nunca al repositorio
 .env*

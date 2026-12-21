@@ -5,7 +5,8 @@ https://mynothing.vercel.app
 
 ```bash
 npm install
-npm run apks      # compila los siete APK firmados y los deja en public/apk
+npm run apks      # compila los siete APK firmados y los deja en apk (fuera de git)
+npm run publish-apks   # los sube a GitHub Releases
 npm run dev       # verla en local
 npm run build     # queda en dist, lista para cualquier alojamiento de archivos
 ```
@@ -15,7 +16,13 @@ npm run build     # queda en dist, lista para cualquier alojamiento de archivos
 
 Si `releases.json` está vacío (`{}`), la web solo presenta las apps, sin botones ni instrucciones de instalación.
 
-Los APK van en git, porque Vercel publica lo que hay en `main`: súbelos junto con `releases.json`.
+Los APK no van en git: están en las [Releases](https://github.com/enrikku/MyNothingWeb/releases) de este repositorio, una por versión, y
+la web enlaza a ellas. Para publicar una versión nueva:
+
+1. Sube la versión en `../MyNothing` (`AndroidApplicationConventionPlugin.kt`).
+2. `npm run apks`, para compilar y anotar los APK en `releases.json`.
+3. `npm run publish-apks`, que necesita [gh](https://cli.github.com) con la sesión iniciada.
+4. Commit y push de `releases.json`. Siempre después del paso 3: si no, la web enlazaría a algo que aún no existe.
 
 ## Contenido
 

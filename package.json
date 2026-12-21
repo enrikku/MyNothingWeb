@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "apks": "node scripts/apks.mjs",
+    "publish-apks": "node scripts/publish.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },
