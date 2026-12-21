@@ -34,7 +34,7 @@ for (const app of apps) {
   const { outputFile, versionName } = JSON.parse(readFileSync(join(folder, 'output-metadata.json'), 'utf8')).elements[0];
   if (outputFile.includes('unsigned')) throw new Error(`${app} está sin firmar: falta keystore.properties`);
   const source = join(folder, outputFile);
-  const file = `${app === 'iconpack' ? 'rojo-nothing' : app}-${versionName}.apk`;
+  const file = `${app === 'iconpack' ? 'lacre' : app}-${versionName}.apk`;
   cpSync(source, join(target, file));
   releases[app] = {
     file,

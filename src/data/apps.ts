@@ -76,7 +76,7 @@ export const apps: App[] = [
   },
   {
     id: 'iconpack',
-    name: 'Rojo Nothing',
+    name: 'Lacre',
     summary: 'Iconos en negro, blanco y rojo para todas las apps de tu móvil.',
     features: [
       'Un icono para cada app instalada',
@@ -85,8 +85,8 @@ export const apps: App[] = [
       'Se aplica desde la propia app',
     ],
     shot: iconpack,
-    alt: 'Rojo Nothing con los iconos de las apps de MyNothing.',
-    note: 'Los iconos se crean en tu móvil y se instalan como una app aparte, así que Android te pedirá permitir que Rojo Nothing instale apps.',
+    alt: 'Lacre con los iconos de las apps de MyNothing.',
+    note: 'Los iconos se crean en tu móvil y se instalan como una app aparte, así que Android te pedirá permitir que Lacre instale apps.',
   },
 ];
 
