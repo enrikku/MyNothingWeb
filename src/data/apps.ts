@@ -90,7 +90,19 @@ export const apps: App[] = [
   },
 ];
 
-export const release = (id: GlyphName) => releases[id];
+interface Release {
+  file: string;
+  version: string;
+  bytes: number;
+  sha256: string;
+  date: string;
+}
+
+/** El APK publicado de una app; undefined si ahora no se ofrece. */
+export const release = (id: GlyphName) => (releases as Partial<Record<GlyphName, Release>>)[id];
+
+/** Sin ningún APK, la página presenta las apps y no habla de descargar ni de instalar. */
+export const hasDownloads = Object.keys(releases).length > 0;
 
 export const url = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 
