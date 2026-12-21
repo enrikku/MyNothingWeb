@@ -1,18 +1,47 @@
 ---
 interface Props {
   text: string;
+  /** Texto largo: se ve en un recuadro con desplazamiento y el botón queda encima. */
+  block?: boolean;
+  /** Qué se copia, para los lectores de pantalla. */
+  label?: string;
 }
 
-const { text } = Astro.props;
+const { text, block = false, label = text } = Astro.props;
 ---
 
-<div class="command">
-  <code>{text}</code>
-  <button type="button" data-copy={text}>Copiar</button>
+<div class:list={['command', { block }]}>
+  <code tabindex={block ? 0 : undefined}>{text}</code>
+  <button type="button" aria-label={`Copiar ${label}`}>Copiar</button>
+  <span role="status"></span>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.command').forEach((command) => {
+    const code = command.querySelector('code')!;
+    const button = command.querySelector('button')!;
+    const status = command.querySelector('[role=status]')!;
+    button.addEventListener('click', async () => {
+      let text = 'Copiado';
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+      } catch {
+        // Sin permiso o sin HTTPS: se deja seleccionado para copiarlo a mano.
+        getSelection()?.selectAllChildren(code);
+        text = 'Seleccionado';
+      }
+      button.textContent = status.textContent = text;
+      setTimeout(() => {
+        button.textContent = 'Copiar';
+        status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
 
 <style>
   .command {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--md);
@@ -28,6 +57,21 @@ const { text } = Astro.props;
     white-space: nowrap;
     font: 400 0.9375rem/1.6 var(--mono);
   }
+  .block {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: var(--sm);
+  }
+  .block code {
+    max-height: 16rem;
+    padding: var(--sm);
+    overflow: auto;
+    white-space: pre;
+    font-size: 0.8125rem;
+  }
+  .block button {
+    align-self: flex-end;
+  }
   button {
     min-height: 44px;
     padding: 0 var(--md);
@@ -41,5 +85,12 @@ const { text } = Astro.props;
   button:hover {
     background: var(--text);
     color: var(--background);
+  }
+  [role='status'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 </style>

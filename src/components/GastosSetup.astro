@@ -1,0 +1,113 @@
+---
+import sql from '../data/gastos.sql?raw';
+import Command from './Command.astro';
+---
+
+<section class="guide" id="supabase">
+  <div>
+    <h2>Crear tu proyecto de Supabase</h2>
+    <p class="lead">
+      Gastos no tiene servidor propio: guarda tus datos, ya cifrados, en un proyecto de Supabase tuyo. Se prepara una vez, mejor desde el
+      ordenador, y basta con el plan gratuito.
+    </p>
+  </div>
+  <ol class="steps">
+    <li>
+      <h3>Crea el proyecto</h3>
+      <p>
+        Entra en <a href="https://supabase.com/dashboard">supabase.com/dashboard</a>, crea una cuenta y pulsa <em>New project</em>. Ponle un
+        nombre, elige una región cercana y deja que genere la contraseña de la base de datos: Gastos no la usa. Si te pregunta por la{' '}
+        <em>Data API</em>, déjala activada.
+      </p>
+    </li>
+    <li>
+      <h3>Crea las tablas</h3>
+      <p>
+        En el menú del proyecto, abre <em>SQL Editor</em>, pega este texto en una consulta nueva y pulsa <em>Run</em>. Si avisa de que la
+        consulta es destructiva, es porque reemplaza sus propios permisos: puedes continuar.
+      </p>
+      <Command text={sql} block label="las tablas" />
+    </li>
+    <li>
+      <h3>Quita la confirmación por correo</h3>
+      <p>
+        En <em>Authentication › Sign In / Providers › Email</em>, desactiva <em>Confirm email</em> y guarda. Si la dejas, Supabase solo manda
+        el correo a los miembros del proyecto, y su enlace acaba en una página que no carga aunque la cuenta quede confirmada.
+      </p>
+    </li>
+    <li>
+      <h3>Copia la URL y la clave</h3>
+      <p>
+        Pulsa <em>Connect</em>, arriba, y copia la URL del proyecto (<code>https://….supabase.co</code>) y la clave publicable
+        (<code>sb_publishable_…</code>). La clave también está en <em>Settings › API Keys</em>. No uses la secreta (<code>sb_secret_…</code>):
+        la app la rechaza.
+      </p>
+    </li>
+    <li>
+      <h3>Conecta la app</h3>
+      <p>
+        Abre Gastos, pega los dos valores y pulsa <em>Conectar</em>. Después elige <em>Crear una cuenta</em>, con un correo y una contraseña
+        nueva.
+      </p>
+      <p>
+        <strong>Guarda bien esa contraseña:</strong> con ella se cifran tus datos. Si la pierdes o la cambias desde Supabase, no se pueden
+        recuperar.
+      </p>
+    </li>
+    <li>
+      <h3>Cierra el registro</h3>
+      <p>
+        Cuando tengas tu cuenta, vuelve a <em>Authentication › Sign In / Providers</em> y desactiva <em>Allow new users to sign up</em>. Así
+        nadie más puede crear una en tu proyecto.
+      </p>
+    </li>
+    <li>
+      <h3>Activa los pagos con el móvil</h3>
+      <p>
+        Es opcional. En Gastos, abre <em>Ajustes › Pagos con el móvil</em> y activa <em>Detectar los pagos de Google Wallet</em>. Ya puedes
+        desactivar la depuración USB.
+      </p>
+    </li>
+  </ol>
+</section>
+
+<section class="guide">
+  <h2>Si algo falla</h2>
+  <dl>
+    <dt>«A tu proyecto de Supabase le faltan las tablas de Gastos»</dt>
+    <dd>Repite el paso 2. Se puede ejecutar otra vez sin perder datos.</dd>
+    <dt>«Falta confirmar la cuenta»</dt>
+    <dd>
+      La creaste antes de quitar la confirmación. En <em>Authentication › Users</em>, bórrala, haz el paso 3 y vuelve a crearla. Si ya habías
+      apuntado gastos con ella, no la borres: se borrarían también.
+    </dd>
+    <dt>«No hay conexión» o «no hay ningún proyecto de Supabase activo»</dt>
+    <dd>
+      El plan gratuito pausa los proyectos con poca actividad durante siete días. Reactívalo en el panel, con <em>Resume project</em>, y
+      sincroniza. Mientras tanto la app sigue funcionando y guarda los cambios en el móvil.
+    </dd>
+  </dl>
+</section>
+
+<style>
+  strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  dl {
+    margin: 0;
+  }
+  dt {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  dd {
+    max-width: 62ch;
+    margin: var(--xs) 0 var(--lg);
+    color: var(--muted);
+  }
+  dd em {
+    color: var(--text);
+    font-style: normal;
+  }
+</style>

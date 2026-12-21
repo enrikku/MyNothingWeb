@@ -1,107 +1,150 @@
 import type { ImageMetadata } from 'astro';
-import explorer from '../assets/shots/explorer.png';
-import gastos from '../assets/shots/gastos.png';
-import iconpack from '../assets/shots/iconpack.png';
-import lectio from '../assets/shots/lectio.png';
-import vinilo from '../assets/shots/vinilo.png';
-import surco from '../assets/shots/surco.png';
 import type { GlyphName } from './glyphs';
 import releases from './releases.json';
 
+interface Shot {
+  image: ImageMetadata;
+  caption: string;
+  alt: string;
+}
+
 export interface App {
   id: GlyphName;
+  /** Dirección de su página. */
+  slug: string;
   name: string;
   summary: string;
-  features: string[];
-  shot: ImageMetadata;
-  alt: string;
-  /** Se instala desde el ordenador (ver la sección «Gastos por ADB»). */
+  features: { title: string; text: string }[];
+  shots: Shot[];
+  /** Lo que hay que tener o saber antes de descargarla. */
+  needs?: string;
+  /** Se instala desde el ordenador. */
   adb?: boolean;
-  note?: string;
+}
+
+const images = import.meta.glob<ImageMetadata>('../assets/shots/*.png', { eager: true, import: 'default' });
+
+function shot(name: string): ImageMetadata {
+  const image = images[`../assets/shots/${name}.png`];
+  if (!image) throw new Error(`Falta la captura ${name}.png`);
+  return image;
 }
 
 export const apps: App[] = [
   {
     id: 'explorer',
+    slug: 'explorer',
     name: 'Explorer',
     summary: 'Los archivos del móvil, de la tarjeta y de otros equipos de tu red.',
     features: [
-      'Papelera y deshacer',
-      'ZIP, RAR y 7z sin extraerlos',
-      'Servidores SMB, SFTP y FTP',
-      'Duplicados, espacio y limpieza',
+      { title: 'Organizar sin miedo', text: 'Copia, mueve y renombra con papelera y deshacer. Hay panel doble para trabajar con dos carpetas a la vez.' },
+      { title: 'Comprimidos', text: 'Entra en los ZIP, RAR y 7z como si fueran carpetas, sin extraerlos.' },
+      { title: 'Red', text: 'Conecta con servidores SMB, SFTP y FTP, o abre un servidor web para pasar archivos desde un navegador.' },
+      { title: 'Espacio', text: 'Mira qué ocupa más, encuentra duplicados y limpia restos, carpetas vacías y descargas antiguas.' },
+      { title: 'Visores', text: 'Imágenes, vídeo, audio, PDF y texto, sin salir de la app.' },
     ],
-    shot: explorer,
-    alt: 'Inicio de Explorer: espacio libre en la memoria y accesos a descargas, imágenes y música.',
+    shots: [
+      { image: shot('explorer'), caption: 'Inicio', alt: 'Inicio de Explorer: espacio libre en la memoria y accesos a descargas, imágenes y música.' },
+      { image: shot('explorer-carpeta'), caption: 'Una carpeta', alt: 'Carpeta de descargas con una subcarpeta, un ZIP y un texto.' },
+      { image: shot('explorer-fotos'), caption: 'En cuadrícula', alt: 'Carpeta Viaje en cuadrícula, con cuatro fotos.' },
+      { image: shot('explorer-conexion'), caption: 'Conexión de red', alt: 'Formulario de conexión nueva por SMB, SFTP o FTP.' },
+    ],
   },
   {
     id: 'lectio',
+    slug: 'lectio',
     name: 'Lectio',
     summary: 'Lector de EPUB, FB2, PDF y TXT que guarda la biblioteca en el móvil.',
     features: [
-      'Tipografía, márgenes y temas a tu gusto',
-      'Lectura en voz alta',
-      'Subrayados, notas y colecciones',
-      'Objetivo diario y estadísticas',
+      { title: 'Tu biblioteca', text: 'Elige una carpeta y Lectio la mantiene al día. Ordena por autor, serie o colecciones propias.' },
+      { title: 'Lectura a tu gusto', text: 'Cambia tipografía, márgenes, temas, brillo y la forma de pasar página.' },
+      { title: 'En voz alta', text: 'Escucha el libro cuando no puedas leer.' },
+      { title: 'Subrayados y notas', text: 'Marca lo que te interese y vuelve a ello después.' },
+      { title: 'Constancia', text: 'Objetivo diario, días seguidos y estadísticas de lectura. Sin cuentas ni conexión.' },
     ],
-    shot: lectio,
-    alt: 'Biblioteca de Lectio con cinco libros y la tarjeta para continuar leyendo.',
+    shots: [
+      { image: shot('lectio'), caption: 'Biblioteca', alt: 'Biblioteca de Lectio con cinco libros y la tarjeta para continuar leyendo.' },
+      { image: shot('lectio-lectura'), caption: 'Leyendo', alt: 'Primera página de Don Quijote de la Mancha, con las páginas que quedan del capítulo.' },
+    ],
   },
   {
     id: 'gastos',
+    slug: 'gastos',
     name: 'Gastos',
     summary: 'Lo que gastas cada mes, cifrado y sincronizado con tu propio proyecto de Supabase.',
     features: [
-      'Detecta los pagos de Google Wallet',
-      'Importa el Excel del banco',
-      'Gastos fijos y categorías',
-      'Widgets y bloqueo con huella',
+      { title: 'Apuntar rápido', text: 'Importe, concepto y categoría. Recuerda los conceptos que repites y detecta los pagos de Google Wallet.' },
+      { title: 'Gastos fijos', text: 'Suscripciones, alquiler y facturas se apuntan solos cuando pasa el día del cobro.' },
+      { title: 'El banco', text: 'Importa el Excel del banco, clasifica los movimientos con reglas y mira resúmenes, evolución y calendario.' },
+      { title: 'Cifrado', text: 'Los datos se cifran en el móvil con tu contraseña. Supabase solo guarda textos ilegibles.' },
+      { title: 'Sin conexión', text: 'Funciona sin Internet y sincroniza después. Tiene widgets y bloqueo con huella.' },
     ],
-    shot: gastos,
-    alt: 'Resumen de Gastos: total de diciembre, últimos meses y reparto por categorías.',
+    shots: [
+      { image: shot('gastos'), caption: 'Resumen', alt: 'Resumen de Gastos: total de diciembre, últimos meses y reparto por categorías.' },
+      { image: shot('gastos-mes'), caption: 'El mes', alt: 'Gastos de diciembre: 95,70 euros en tres gastos y acceso a los fijos.' },
+      { image: shot('gastos-banco'), caption: 'Movimientos del banco', alt: 'Movimientos del banco agrupados por categoría.' },
+      { image: shot('gastos-banco-resumen'), caption: 'Resumen del banco', alt: 'Resumen del banco en noviembre, con ingresos, ahorro, saldo y categorías.' },
+      { image: shot('gastos-calendario'), caption: 'Calendario', alt: 'Calendario de noviembre: el punto de cada día crece con el gasto.' },
+    ],
+    needs: 'Necesita un proyecto de Supabase tuyo, que es gratuito, y un ordenador para instalarla.',
     adb: true,
-    note: 'Al abrirla pide la URL y la clave publicable de un proyecto de Supabase. Sin eso no funciona.',
   },
   {
     id: 'vinilo',
+    slug: 'vinilo',
     name: 'Vinilo',
     summary: 'La música guardada en el móvil, sin cuentas ni Internet.',
     features: [
-      'Álbumes, artistas, carpetas y listas',
-      'Ecualizador y temporizador',
-      'Letras de archivos .lrc o del propio MP3',
-      'Widget y controles en la pantalla de bloqueo',
+      { title: 'Biblioteca', text: 'Canciones, álbumes, artistas, carpetas y listas, al día con los archivos del móvil.' },
+      { title: 'Letras', text: 'De archivos .lrc o del propio MP3. Con tiempos, siguen la canción y puedes saltar a una línea.' },
+      { title: 'Sonido', text: 'Ecualizador, refuerzo de graves y paso de una canción a otra sin cortes.' },
+      { title: 'Temporizador', text: 'Para la música después de un rato o al acabar la canción.' },
+      { title: 'A mano', text: 'Widget y controles en la notificación y la pantalla de bloqueo.' },
     ],
-    shot: vinilo,
-    alt: 'Biblioteca de Vinilo con ocho canciones de tres álbumes; suena Calle mojada.',
+    shots: [
+      { image: shot('vinilo'), caption: 'Biblioteca', alt: 'Biblioteca de Vinilo con ocho canciones de tres álbumes; suena Calle mojada.' },
+      { image: shot('vinilo-reproduciendo'), caption: 'Reproduciendo', alt: 'Calle mojada sonando, con su carátula y los controles.' },
+      { image: shot('vinilo-letra'), caption: 'Letra', alt: 'Letra de Calle mojada, con la línea que suena resaltada.' },
+      { image: shot('vinilo-albumes'), caption: 'Álbumes', alt: 'Tres álbumes en cuadrícula.' },
+      { image: shot('vinilo-ecualizador'), caption: 'Ecualizador', alt: 'Ecualizador con cinco bandas y refuerzo de graves.' },
+    ],
   },
   {
     id: 'surco',
+    slug: 'surco',
     name: 'Surco',
     summary: 'Busca música en Spotify, la encuentra en YouTube y la guarda en el móvil.',
     features: [
-      'Canciones, discos, listas o todo un artista',
-      'Con carátula, datos y letra',
-      'M4A, Opus o MP3',
-      'Cola que sigue con la app cerrada',
+      { title: 'Buscar', text: 'Canciones, discos, artistas y listas. También abre enlaces de Spotify, pegados o compartidos.' },
+      { title: 'De una vez', text: 'Descarga una lista o toda la música de un artista, sin repetir canciones.' },
+      { title: 'Archivos completos', text: 'Con carátula, título, artista, álbum y letra. Vinilo los encuentra solo.' },
+      { title: 'Formatos', text: 'M4A y Opus conservan el audio original. MP3, para aparatos antiguos.' },
+      { title: 'En segundo plano', text: 'La cola sigue con la app cerrada y se puede pausar.' },
     ],
-    shot: surco,
-    alt: 'Cola de descargas de Surco: una canción bajando, dos en espera y tres descargadas.',
-    note: 'Necesita una cuenta Premium de Spotify y crear en ella una aplicación propia; Surco explica cómo. Solo para móviles de 64 bits (arm64). Descargar de YouTube va contra sus condiciones: úsala solo con música que tengas derecho a copiar.',
+    shots: [
+      { image: shot('surco'), caption: 'Descargas', alt: 'Cola de descargas de Surco: una canción bajando, dos en espera y tres descargadas.' },
+      { image: shot('surco-buscar'), caption: 'Buscar', alt: 'Búsqueda de canciones, con un botón para descargar cada una.' },
+      { image: shot('surco-artista'), caption: 'Un artista', alt: 'Discos y sencillos de un artista, y la opción de descargar toda su música.' },
+      { image: shot('surco-ajustes'), caption: 'Ajustes', alt: 'Ajustes de Surco: formato, solo con Wi-Fi y letras.' },
+    ],
+    needs: 'Necesita una cuenta Premium de Spotify y un móvil de 64 bits (arm64). Descargar de YouTube va contra sus condiciones: úsala solo con música que tengas derecho a copiar.',
   },
   {
     id: 'iconpack',
+    slug: 'lacre',
     name: 'Lacre',
     summary: 'Iconos en negro, blanco y rojo para todas las apps de tu móvil.',
     features: [
-      'Un icono para cada app instalada',
-      'El de Lux Nothing, si lo tienes',
-      'El resto, creados en el móvil',
-      'Se aplica desde la propia app',
+      { title: 'Un icono para cada app', text: 'Usa el de Lux Nothing, si lo tienes instalado. El resto los dibuja a partir del icono original.' },
+      { title: 'Hechos en tu móvil', text: 'Crea, firma e instala un paquete solo con tus apps. No hace falta el ordenador.' },
+      { title: 'Al día', text: 'Avisa cuando instalas apps que todavía no tienen icono.' },
+      { title: 'Fáciles de aplicar', text: 'Los aplica en Nova, Niagara, Smart, Apex y otros launchers. En los demás, te explica los pasos.' },
     ],
-    shot: iconpack,
-    alt: 'Lacre con los iconos de las apps de MyNothing.',
-    note: 'Los iconos se crean en tu móvil y se instalan como una app aparte, así que Android te pedirá permitir que Lacre instale apps.',
+    shots: [
+      { image: shot('iconpack'), caption: 'Tus iconos', alt: 'Lacre con los iconos de las apps de MyNothing.' },
+      { image: shot('iconpack-crear'), caption: 'Primera vez', alt: 'Pantalla inicial de Lacre, con el botón para crear los iconos.' },
+    ],
+    needs: 'Los iconos se instalan como una app aparte, así que Android te pedirá permitir que Lacre instale apps. Hace falta un launcher que admita paquetes de iconos.',
   },
 ];
 

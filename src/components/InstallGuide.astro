@@ -1,0 +1,78 @@
+---
+import { release, url, type App } from '../data/apps';
+import Command from './Command.astro';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const apk = release(app.id)!;
+---
+
+<section class="guide" id="instalar">
+  <div>
+    <h2>{app.adb ? 'Instalar por ADB' : 'Instalar'}</h2>
+    {
+      app.adb && (
+        <p class="lead">
+          {app.name} lee las notificaciones de Google Wallet para apuntar los pagos. Android bloquea ese permiso en las apps instaladas desde
+          el navegador, pero no en las que se instalan desde el ordenador con ADB.
+        </p>
+      )
+    }
+  </div>
+  {
+    app.adb ? (
+      <ol class="steps">
+        <li>
+          <h3>Activa la depuración USB</h3>
+          <p>
+            En <em>Ajustes › Información del teléfono</em>, pulsa siete veces <em>Número de compilación</em>. Después, en{' '}
+            <em>Sistema › Opciones para desarrolladores</em>, activa <em>Depuración USB</em>.
+          </p>
+        </li>
+        <li>
+          <h3>Prepara el ordenador</h3>
+          <p>
+            Descarga las <a href="https://developer.android.com/tools/releases/platform-tools">herramientas de Android</a> y descomprímelas. Guarda{' '}
+            <a href={url(`apk/${apk.file}`)} download>
+              {apk.file}
+            </a>{' '}
+            en esa misma carpeta y abre allí un terminal.
+          </p>
+        </li>
+        <li>
+          <h3>Conecta el móvil</h3>
+          <p>
+            Acepta el aviso que sale en su pantalla. Tiene que aparecer en la lista como <code>device</code>.
+          </p>
+          <Command text="adb devices" />
+        </li>
+        <li>
+          <h3>Instala {app.name}</h3>
+          <p>Si ya la tenías instalada desde el navegador, espera a que sincronice y desinstálala antes.</p>
+          <Command text={`adb install -r ${apk.file}`} />
+          <p>
+            En PowerShell, y en macOS o Linux, escribe <code>./adb</code> en lugar de <code>adb</code>.
+          </p>
+        </li>
+      </ol>
+    ) : (
+      <ol class="steps">
+        <li>
+          <h3>Descarga el APK</h3>
+          <p>Abre esta página en el móvil y pulsa <em>Descargar {app.name}</em>.</p>
+        </li>
+        <li>
+          <h3>Ábrelo</h3>
+          <p>La primera vez, Android pide permitir que el navegador instale apps. Actívalo y vuelve atrás.</p>
+        </li>
+        <li>
+          <h3>Instala</h3>
+          <p>Play Protect puede avisar de que no conoce la app: no está en Google Play.</p>
+        </li>
+      </ol>
+    )
+  }
+</section>

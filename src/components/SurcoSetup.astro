@@ -1,0 +1,28 @@
+---
+import Command from './Command.astro';
+---
+
+<section class="guide" id="spotify">
+  <div>
+    <h2>Conectar con Spotify</h2>
+    <p class="lead">Surco busca con una aplicación de Spotify tuya. Se crea una vez y hace falta una cuenta Premium.</p>
+  </div>
+  <ol class="steps">
+    <li>
+      <h3>Crea la aplicación</h3>
+      <p>
+        Entra en el <a href="https://developer.spotify.com/dashboard">panel de desarrolladores de Spotify</a> y pulsa <em>Create app</em>. El
+        nombre da igual. Marca <em>Web API</em>.
+      </p>
+    </li>
+    <li>
+      <h3>Añade la dirección de vuelta</h3>
+      <p>En <em>Redirect URIs</em>, pega esta dirección tal cual y guarda:</p>
+      <Command text="mynothing-surco://callback" />
+    </li>
+    <li>
+      <h3>Conecta la app</h3>
+      <p>Copia el <em>Client ID</em> en Surco y pulsa <em>Conectar</em>. El secreto no hace falta. Spotify pide repetir la conexión cada seis meses.</p>
+    </li>
+  </ol>
+</section>

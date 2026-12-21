@@ -1,0 +1,58 @@
+---
+import { url, type App } from '../data/apps';
+import Glyph from './Glyph.astro';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+---
+
+<a href={url(`${app.slug}/`)} data-app={app.id}>
+  <Glyph name={app.id} class="icon" />
+  <span class="text">
+    <strong>{app.name}</strong>
+    <span class="summary">{app.summary}</span>
+  </span>
+</a>
+
+<style>
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--md);
+    height: 100%;
+    padding: var(--lg);
+    border: 1px solid transparent;
+    border-radius: 22px;
+    background: var(--surface);
+    text-decoration: none;
+    transition:
+      background 220ms,
+      border-color 220ms;
+  }
+  a:hover {
+    border-color: var(--control);
+    background: var(--surface-high);
+  }
+  a :global(.icon) {
+    flex: none;
+    width: 4rem;
+  }
+  .text {
+    min-width: 0;
+  }
+  strong {
+    display: block;
+    font: 800 1.625rem/1.1 var(--dots);
+  }
+  .summary {
+    display: block;
+    margin-top: var(--xs);
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+</style>
