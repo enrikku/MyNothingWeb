@@ -9,7 +9,7 @@ Página de descargas de la suite MyNothing (Astro). Las apps están en otro repo
 - Mismos colores, fuentes y principios que las apps (`docs/design-system.md` de MyNothing). Nada de logotipos, marcas ni
   fuentes de Nothing.
 - Capturas con datos inventados, nunca del móvil del usuario.
-- **De momento, sin APK** (2026-12-21): no ejecutes `npm run apks` ni los añadas hasta que el usuario lo pida.
 - Los APK de `public/apk` van en git: tras `npm run apks`, súbelos con su `releases.json`.
-- **Surco no se publica aquí.** Tampoco `rojo-nothing-personal.apk`: lleva diseños de Lux y la lista de apps del usuario.
+- Se publican las seis apps, también Surco (decisión del usuario, 2026-12-21).
+- **Nunca publiques `rojo-nothing-personal.apk`:** lleva diseños de Lux y la lista de apps del usuario.
 - Nunca en git: `keystore.properties`, `*.jks`, `supabase.json`.

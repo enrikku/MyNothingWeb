@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const root = resolve(process.env.MYNOTHING_DIR ?? join(web, '..', 'MyNothing'));
-const apps = ['explorer', 'lectio', 'gastos', 'vinilo', 'iconpack'];
+const apps = ['explorer', 'lectio', 'gastos', 'vinilo', 'surco', 'iconpack'];
 const windows = process.platform === 'win32';
 
 if (!existsSync(join(root, 'settings.gradle.kts'))) {

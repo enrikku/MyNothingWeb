@@ -16,7 +16,7 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MyNothing: apps para Android</title>
-    <meta name="description" content="Explorer, Lectio, Gastos, Vinilo y Lacre: cinco apps para Android 12 o posterior." />
+    <meta name="description" content="Explorer, Lectio, Gastos, Vinilo, Surco y Lacre: seis apps para Android 12 o posterior." />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -27,7 +27,7 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
       <header>
         <div class="intro">
           <h1>MyNothing</h1>
-          <p>Cinco apps para Android 12 o posterior.{hasDownloads ? ' Elige una y descarga su APK.' : ' Por ahora no se pueden descargar.'}</p>
+          <p>Seis apps para Android 12 o posterior.{hasDownloads ? ' Elige una y descarga su APK.' : ' Por ahora no se pueden descargar.'}</p>
           <nav aria-label="Apps" data-shapes={JSON.stringify(shapes)}>
             {
               apps.map((app) => (
@@ -50,7 +50,7 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
           <section class="guide">
             <div>
               <h2>Instalar desde el móvil</h2>
-              <p class="lead">Explorer, Lectio y Lacre.</p>
+              <p class="lead">Todas menos Gastos.</p>
             </div>
             <ol>
               <li>

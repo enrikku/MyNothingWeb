@@ -4,6 +4,7 @@ import gastos from '../assets/shots/gastos.png';
 import iconpack from '../assets/shots/iconpack.png';
 import lectio from '../assets/shots/lectio.png';
 import vinilo from '../assets/shots/vinilo.png';
+import surco from '../assets/shots/surco.png';
 import type { GlyphName } from './glyphs';
 import releases from './releases.json';
 
@@ -73,6 +74,20 @@ export const apps: App[] = [
     ],
     shot: vinilo,
     alt: 'Biblioteca de Vinilo con ocho canciones de tres álbumes; suena Calle mojada.',
+  },
+  {
+    id: 'surco',
+    name: 'Surco',
+    summary: 'Busca música en Spotify, la encuentra en YouTube y la guarda en el móvil.',
+    features: [
+      'Canciones, discos, listas o todo un artista',
+      'Con carátula, datos y letra',
+      'M4A, Opus o MP3',
+      'Cola que sigue con la app cerrada',
+    ],
+    shot: surco,
+    alt: 'Cola de descargas de Surco: una canción bajando, dos en espera y tres descargadas.',
+    note: 'Necesita una cuenta Premium de Spotify y crear en ella una aplicación propia; Surco explica cómo. Solo para móviles de 64 bits (arm64). Descargar de YouTube va contra sus condiciones: úsala solo con música que tengas derecho a copiar.',
   },
   {
     id: 'iconpack',
