@@ -1,51 +1,51 @@
 {
   "explorer": {
-    "file": "explorer-1.0.0.apk",
-    "version": "1.0.0",
-    "bytes": 9555017,
-    "sha256": "ec500c6e1e3837fa85151535c06d280b3b9090d08d459540f5b94cf0830d582b",
+    "file": "explorer-1.0.1.apk",
+    "version": "1.0.1",
+    "bytes": 9555285,
+    "sha256": "f72f2e8ed4c9af8debe07cae1bfca574b5fb43ded1ef78980d279450ac31edbb",
     "date": "2026-12-21"
   },
   "lectio": {
-    "file": "lectio-1.0.0.apk",
-    "version": "1.0.0",
-    "bytes": 27726706,
-    "sha256": "dfa6253f091aab64d1c3da1ec36b1e635877ccf5541b52439109d8513fff06fa",
+    "file": "lectio-1.0.1.apk",
+    "version": "1.0.1",
+    "bytes": 27726962,
+    "sha256": "ca7906246a49caa13a774d537578af4dcc40692c07396ae821a94e1f04d83464",
     "date": "2026-12-21"
   },
   "gastos": {
-    "file": "gastos-1.0.0.apk",
-    "version": "1.0.0",
-    "bytes": 5139792,
-    "sha256": "0f9685c97b4f5ad826c9d76e092c7eb0a67f84a5e58a56f0569be944fbd429ee",
+    "file": "gastos-1.0.1.apk",
+    "version": "1.0.1",
+    "bytes": 5140056,
+    "sha256": "c8bc0c464a4bb157b902ac519e960b73762167bdb670e7a14e9651aa27774248",
     "date": "2026-12-21"
   },
   "vinilo": {
-    "file": "vinilo-1.0.0.apk",
-    "version": "1.0.0",
-    "bytes": 5564771,
-    "sha256": "58974423d75b8ef7186dfb5df495420e3a5194c2188cb520b589d2989093b8c5",
+    "file": "vinilo-1.0.1.apk",
+    "version": "1.0.1",
+    "bytes": 5581407,
+    "sha256": "060a80e60ecfc3897467e67632f7fa2ba52ee7fd34033b0214b4496e89642926",
     "date": "2026-12-21"
   },
   "surco": {
-    "file": "surco-1.0.0.apk",
-    "version": "1.0.0",
-    "bytes": 58576038,
-    "sha256": "dda4011a2b808db13d921ca364fcaa3ac11b5f633a8cc61ebcf63d6e4719bac5",
+    "file": "surco-1.0.1.apk",
+    "version": "1.0.1",
+    "bytes": 58576386,
+    "sha256": "6f0ecbe459750d14d9d16d8d9bbe3654c68bbd65449d49992a605d99329d8d10",
     "date": "2026-12-21"
   },
   "criba": {
-    "file": "criba-1.0.0.apk",
-    "version": "1.0.0",
+    "file": "criba-1.0.1.apk",
+    "version": "1.0.1",
     "bytes": 3891589,
-    "sha256": "c08247e33153106ac009666f7ea3353d635ba46866f4cf68228cf5346135b45f",
+    "sha256": "9d066aadcb3dafd4cd50ec88be7f1052ebc47b0e6d385b7c1ba2d1dc167e829c",
     "date": "2026-12-21"
   },
   "iconpack": {
-    "file": "lacre-1.0.0.apk",
-    "version": "1.0.0",
-    "bytes": 2696327,
-    "sha256": "e4b6d6cbc21a5e45dd5591b81af2956533900d41e9950f5c89c360df55a71499",
+    "file": "lacre-1.0.1.apk",
+    "version": "1.0.1",
+    "bytes": 2697415,
+    "sha256": "7ae8cc2d0d5f96081923610d245ced06a30a888100adb8a00e03f605c2926783",
     "date": "2026-12-21"
   }
 }
