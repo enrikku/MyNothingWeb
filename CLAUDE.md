@@ -12,6 +12,6 @@ Página de descargas de la suite MyNothing (Astro). Las apps están en otro repo
 - Los APK no van en git, sino en las Releases de este repositorio: `npm run apks`, `npm run publish-apks` y, al final, push de
   `releases.json`.
 - Este repositorio es público. El de las apps es privado.
-- Se publican las siete apps, también Surco y Criba (decisión del usuario, 2026-12-21).
+- Se publican las ocho apps, también Surco, Criba y Huella (decisión del usuario, 2026-12-21).
 - **Nunca publiques `rojo-nothing-personal.apk`:** lleva diseños de Lux y la lista de apps del usuario.
 - Nunca en git: `keystore.properties`, `*.jks`, `supabase.json`.

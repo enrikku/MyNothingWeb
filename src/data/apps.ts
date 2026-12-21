@@ -149,6 +149,26 @@ export const apps: App[] = [
     ],
   },
   {
+    id: 'huella',
+    slug: 'huella',
+    name: 'Huella',
+    summary: 'Graba tus rutas a pie, corriendo, en bici o por el monte, sin mapas ni Internet.',
+    features: [
+      { title: 'Cuatro actividades', text: 'Andar, correr, bici y monte. Ves el tiempo, la distancia, el ritmo o la velocidad y el desnivel mientras grabas.' },
+      { title: 'El recorrido, en puntos', text: 'Dibuja el trazado de la ruta sin mapa, así que funciona sin cobertura y no gasta datos.' },
+      { title: 'Pausa automática', text: 'El tiempo se para cuando te paras, como en un semáforo. Graba con la pantalla apagada y, si Android cierra la app, la ruta sigue ahí.' },
+      { title: 'Estadísticas', text: 'Kilómetros por semana, mes o año, por actividad, y tus récords. Cada ruta tiene su perfil de altitud y sus parciales por kilómetro.' },
+      { title: 'GPX y widget', text: 'Exporta tus rutas en GPX e importa las de otras apps. Desde la pantalla de inicio, los kilómetros de la semana y un botón para empezar.' },
+    ],
+    shots: [
+      { image: shot('huella'), caption: 'Tus rutas', alt: 'Inicio de Huella: kilómetros de la semana, las cuatro actividades, el botón Empezar y las rutas por meses.' },
+      { image: shot('huella-grabar'), caption: 'Grabando', alt: 'Una carrera en marcha: tiempo, distancia, ritmo y el recorrido dibujado en puntos.' },
+      { image: shot('huella-ruta'), caption: 'Una ruta', alt: 'Una ruta de monte con su trazado, sus cifras y el perfil de altitud.' },
+      { image: shot('huella-estadisticas'), caption: 'Estadísticas', alt: 'Kilómetros por semana en barras de puntos y los récords.' },
+    ],
+    needs: 'Usa el GPS del móvil: pide la ubicación precisa mientras usas la app y, para el aviso de la grabación, las notificaciones.',
+  },
+  {
     id: 'iconpack',
     slug: 'lacre',
     name: 'Lacre',

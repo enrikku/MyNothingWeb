@@ -5,7 +5,7 @@ https://mynothing.vercel.app
 
 ```bash
 npm install
-npm run apks      # compila los siete APK firmados y los deja en apk (fuera de git)
+npm run apks      # compila los ocho APK firmados y los deja en apk (fuera de git)
 npm run publish-apks   # los sube a GitHub Releases
 npm run dev       # verla en local
 npm run build     # queda en dist, lista para cualquier alojamiento de archivos

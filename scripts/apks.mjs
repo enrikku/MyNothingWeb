@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const root = resolve(process.env.MYNOTHING_DIR ?? join(web, '..', 'MyNothing'));
-const all = ['explorer', 'lectio', 'gastos', 'vinilo', 'surco', 'criba', 'iconpack'];
+const all = ['explorer', 'lectio', 'gastos', 'vinilo', 'surco', 'criba', 'huella', 'iconpack'];
 const chosen = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const unknown = chosen.filter((app) => !all.includes(app));
 if (unknown.length > 0) throw new Error(`No conozco estas apps: ${unknown.join(', ')}`);
