@@ -58,7 +58,7 @@ export const apps: App[] = [
       linux: 'Para ver vídeos y oír música hace falta VLC.',
       shots: [
         { image: shot('explorer-pc'), caption: 'Una carpeta', alt: 'Explorer en el ordenador: carpetas, unidades y etiquetas a la izquierda, y los archivos de la carpeta personal.' },
-        { image: shot('explorer-pc-cuadricula'), caption: 'En cuadrícula', alt: 'Carpeta Imágenes en cuadrícula, con una carpeta y dos imágenes.' },
+        { image: shot('explorer-pc-cuadricula'), caption: 'En cuadrícula', alt: 'Una carpeta en cuadrícula: otra carpeta, una imagen, un comprimido, un PDF, un programa y más, cada uno con su icono.' },
       ],
     },
   },
