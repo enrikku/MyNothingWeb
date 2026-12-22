@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import { desktopRelease, downloadDesktop, megabytes, type App } from '../data/apps';
+import Command from './Command.astro';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const desktop = app.desktop!;
+const { version, windows, linux } = desktopRelease(app.id)!;
+const downloads = [
+  { system: 'Windows', detail: 'Windows 10 u 11, de 64 bits', data: windows },
+  { system: 'Linux', detail: 'x64, con escritorio', data: linux },
+];
+// En Windows, un programa llamado Explorer se confundiría con el del sistema.
+const program = app.id === 'explorer' ? 'MyNothing.Explorer' : app.name;
+---
+
+<section class="desktop" id="ordenador">
+  <div class="intro">
+    <h2>En Windows y Linux</h2>
+    <p class="lead">{desktop.summary}</p>
+    {desktop.needs && <p class="needs">{desktop.needs}</p>}
+  </div>
+
+  <ul class="downloads">
+    {
+      downloads.map(({ system, detail, data }) => (
+        <li>
+          <a class="button" href={downloadDesktop(version, data)}>
+            Descargar para {system}
+          </a>
+          <p class="data">
+            Versión {version} · {megabytes(data.bytes)} · {detail}
+          </p>
+          <details>
+            <summary>Huella SHA-256</summary>
+            <code>{data.sha256}</code>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="shots" role="group" aria-label="Capturas en el ordenador" tabindex="0">
+    {
+      desktop.shots.map(({ image, caption, alt }) => (
+        <figure>
+          <Image src={image} alt={alt} widths={[340, 680, 1040]} sizes="(max-width: 700px) 86vw, 620px" />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<section class="guide">
+  <h2>Abrirla en Windows</h2>
+  <ol class="steps">
+    <li>
+      <h3>Descomprime el ZIP</h3>
+      <p>Pulsa con el botón derecho en él y elige <em>Extraer todo</em>. Deja la carpeta donde quieras: no se instala nada más.</p>
+    </li>
+    <li>
+      <h3>Abre {program}.exe</h3>
+      <p>
+        La primera vez, Windows avisa de que no conoce la app, porque no está firmada. Pulsa <em>Más información</em> y{' '}
+        <em>Ejecutar de todas formas</em>. En un ordenador del trabajo puede estar bloqueado.
+      </p>
+    </li>
+  </ol>
+</section>
+
+<section class="guide">
+  <div>
+    <h2>Abrirla en Linux</h2>
+    {desktop.linux && <p class="lead">{desktop.linux}</p>}
+  </div>
+  <ol class="steps">
+    {
+      desktop.linux && (
+        <li>
+          <h3>Instala VLC</h3>
+          <p>Con el gestor de paquetes de tu sistema. En Debian y Ubuntu:</p>
+          <Command text="sudo apt install vlc" />
+        </li>
+      )
+    }
+    <li>
+      <h3>Descomprime y abre</h3>
+      <p>En la carpeta donde la hayas descargado:</p>
+      <Command text={`tar -xzf ${linux.file} && ./${app.name}/${program}`} />
+    </li>
+  </ol>
+</section>
+
+<style>
+  .desktop {
+    padding-top: clamp(64px, 10vw, 112px);
+  }
+  .lead {
+    max-width: 56ch;
+  }
+  .needs {
+    max-width: 60ch;
+    margin-top: var(--sm);
+    color: var(--muted);
+  }
+  .downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lg) var(--xxl);
+    margin: var(--lg) 0 var(--xl);
+    padding: 0;
+    list-style: none;
+  }
+  .downloads li {
+    max-width: 24rem;
+  }
+  .data {
+    margin-top: var(--md);
+    color: var(--muted);
+    font: 400 0.8125rem var(--mono);
+  }
+  details {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  summary {
+    min-height: 32px;
+    line-height: 32px;
+    cursor: pointer;
+  }
+  details code {
+    overflow-wrap: anywhere;
+    font-family: var(--mono);
+  }
+  .shots {
+    display: flex;
+    gap: var(--lg);
+    padding-bottom: var(--md);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  figure {
+    flex: none;
+    width: min(620px, 86vw);
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--outline);
+    border-radius: 14px;
+  }
+  figcaption {
+    margin-top: var(--sm);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+</style>

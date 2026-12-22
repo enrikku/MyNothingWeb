@@ -1,0 +1,41 @@
+{
+  "explorer": {
+    "version": "0.1.0",
+    "windows": {
+      "file": "explorer-0.1.0-win-x64.zip",
+      "bytes": 113502139,
+      "sha256": "9591cb567056a23c5ac9d59b3126fbfc8437b404f4846c674f71a7ca82f3d6cb"
+    },
+    "linux": {
+      "file": "explorer-0.1.0-linux-x64.tar.gz",
+      "bytes": 65537056,
+      "sha256": "35b8a1497f4912b2ca271a79dd98d4551ee35c62feda7fd6ebb290d5bfb58ac6"
+    }
+  },
+  "vinilo": {
+    "version": "0.1.0",
+    "windows": {
+      "file": "vinilo-0.1.0-win-x64.zip",
+      "bytes": 94077755,
+      "sha256": "bf240ef95a2c1b2bbc5fc5cf11bce0f9f449105b827f729eb6dba8fbe1651a86"
+    },
+    "linux": {
+      "file": "vinilo-0.1.0-linux-x64.tar.gz",
+      "bytes": 45708443,
+      "sha256": "060ec96a1447151178fb420eaf7faf66000e9a8365cad5fa2cf7df73855d7317"
+    }
+  },
+  "surco": {
+    "version": "0.1.0",
+    "windows": {
+      "file": "surco-0.1.0-win-x64.zip",
+      "bytes": 45670905,
+      "sha256": "3dec42cbfd18be0cf59696774f342421b506eb40298137af9631b51fb8164044"
+    },
+    "linux": {
+      "file": "surco-0.1.0-linux-x64.tar.gz",
+      "bytes": 45433251,
+      "sha256": "5bee2647cbfb550819690046a2cf1b1ccd55f3f327969ddd3de7c6035f80a1f5"
+    }
+  }
+}

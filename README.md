@@ -24,9 +24,16 @@ la web enlaza a ellas. Para publicar una versión nueva:
 3. `npm run publish-apks`, que necesita [gh](https://cli.github.com) con la sesión iniciada.
 4. Commit y push de `releases.json`. Siempre después del paso 3: si no, la web enlazaría a algo que aún no existe.
 
+## Windows y Linux
+
+Explorer, Vinilo y Surco están también en [MyNothingDesktop](https://github.com/enrikku/MyNothingDesktop), con sus propias versiones. Cuando
+haya una Release allí, `npm run desktop` copia sus paquetes a una de aquí (`desktop-v0.1.0`…) y los anota en `src/data/desktop.json`.
+Después, commit y push. Si ese archivo está vacío (`{}`), la web solo habla de Android.
+
 ## Contenido
 
 - La portada enseña una tarjeta por app; cada una lleva a su página (`src/pages/[app].astro`).
 - Textos y capturas, en `src/data/apps.ts`. Las capturas están en `src/assets/shots`, a 1080 × 2320, sin la barra de estado.
+  Las que llevan `-pc` son las de Windows y Linux, y salen de las pruebas de MyNothingDesktop. Mira que no enseñen rutas con tu usuario.
 - La puesta en marcha de Gastos (Supabase) y Surco (Spotify), en `src/components/GastosSetup.astro` y `SurcoSetup.astro`.
 - `src/data/gastos.sql` crea las tablas de Gastos en Supabase. Si cambian en la app, hay que cambiarlas también aquí.

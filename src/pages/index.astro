@@ -2,17 +2,19 @@
 import AppCard from '../components/AppCard.astro';
 import Glyph from '../components/Glyph.astro';
 import Base from '../layouts/Base.astro';
-import { apps, hasDownloads } from '../data/apps';
+import { apps, desktopRelease, hasDownloads } from '../data/apps';
 import { glyph } from '../data/glyphs';
 
+const desktop = apps.filter(({ id }) => desktopRelease(id)).map(({ name }) => name);
+const onDesktop = desktop.length > 0 && `${new Intl.ListFormat('es').format(desktop)}, también para Windows y Linux.`;
 const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
 ---
 
-<Base title="MyNothing: apps para Android" description="Explorer, Lectio, Gastos, Vinilo, Surco, Criba, Huella y Lacre: ocho apps para Android 12 o posterior.">
+<Base title={onDesktop ? 'MyNothing: apps para Android, Windows y Linux' : 'MyNothing: apps para Android'} description={`Explorer, Lectio, Gastos, Vinilo, Surco, Criba, Huella y Lacre: ocho apps para Android 12 o posterior.${onDesktop ? ` ${onDesktop}` : ''}`}>
   <header>
     <div>
       <h1>MyNothing</h1>
-      <p>Ocho apps para Android 12 o posterior.{hasDownloads ? ' Elige una para verla y descargarla.' : ' Por ahora no se pueden descargar.'}</p>
+      <p>Ocho apps para Android 12 o posterior.{onDesktop && ` ${onDesktop}`}{hasDownloads ? ' Elige una para verla y descargarla.' : ' Por ahora no se pueden descargar.'}</p>
     </div>
     <Glyph name="explorer" grid class="display" />
   </header>

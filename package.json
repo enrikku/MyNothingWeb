@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "apks": "node scripts/apks.mjs",
     "publish-apks": "node scripts/publish.mjs",
+    "desktop": "node scripts/desktop.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

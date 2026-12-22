@@ -3,6 +3,7 @@ dist/
 .astro/
 # Los APK van en GitHub Releases
 /apk/
+/desktop/
 
 # Secretos: nunca al repositorio
 .env*

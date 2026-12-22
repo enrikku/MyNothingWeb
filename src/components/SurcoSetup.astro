@@ -1,5 +1,8 @@
 ---
+import { desktopRelease } from '../data/apps';
 import Command from './Command.astro';
+
+const hasDesktop = desktopRelease('surco') !== undefined;
 ---
 
 <section class="guide" id="spotify">
@@ -17,8 +20,14 @@ import Command from './Command.astro';
     </li>
     <li>
       <h3>Añade la dirección de vuelta</h3>
-      <p>En <em>Redirect URIs</em>, pega esta dirección tal cual y guarda:</p>
+      <p>En <em>Redirect URIs</em>, pega esta dirección tal cual y guarda. En Android:</p>
       <Command text="mynothing-surco://callback" />
+      {hasDesktop && (
+        <>
+          <p>Para Windows y Linux es esta otra. Puedes añadir las dos a la misma aplicación:</p>
+          <Command text="http://127.0.0.1:43821/callback" />
+        </>
+      )}
     </li>
     <li>
       <h3>Conecta la app</h3>

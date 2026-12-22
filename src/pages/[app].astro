@@ -1,11 +1,12 @@
 ---
 import { Image } from 'astro:assets';
+import DesktopSection from '../components/DesktopSection.astro';
 import GastosSetup from '../components/GastosSetup.astro';
 import Glyph from '../components/Glyph.astro';
 import InstallGuide from '../components/InstallGuide.astro';
 import SurcoSetup from '../components/SurcoSetup.astro';
 import Base from '../layouts/Base.astro';
-import { apps, download, megabytes, release, url, type App } from '../data/apps';
+import { apps, desktopRelease, download, megabytes, release, url, type App } from '../data/apps';
 
 export const getStaticPaths = () => apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
 
@@ -15,6 +16,7 @@ interface Props {
 
 const { app } = Astro.props;
 const apk = release(app.id);
+const hasDesktop = app.desktop !== undefined && desktopRelease(app.id) !== undefined;
 ---
 
 <Base title={`${app.name} · MyNothing`} description={app.summary}>
@@ -31,8 +33,9 @@ const apk = release(app.id);
           <>
             <p class="actions">
               <a class="button" href={download(apk)}>
-                Descargar {app.name}
+                Descargar {hasDesktop ? 'para Android' : app.name}
               </a>
+              {hasDesktop && <a href="#ordenador">Para Windows y Linux</a>}
               {app.id === 'gastos' && <a href="#supabase">Cómo ponerla en marcha</a>}
               {app.id === 'surco' && <a href="#spotify">Cómo conectarla</a>}
             </p>
@@ -75,6 +78,7 @@ const apk = release(app.id);
   </section>
 
   {apk && <InstallGuide app={app} />}
+  {hasDesktop && <DesktopSection app={app} />}
   {app.id === 'gastos' && <GastosSetup />}
   {app.id === 'surco' && <SurcoSetup />}
 </Base>

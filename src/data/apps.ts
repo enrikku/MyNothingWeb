@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { GlyphName } from './glyphs';
+import desktopReleases from './desktop.json';
 import releases from './releases.json';
 
 interface Shot {
@@ -20,6 +21,8 @@ export interface App {
   needs?: string;
   /** Se instala desde el ordenador. */
   adb?: boolean;
+  /** Lo que cambia en la versión para Windows y Linux, si la hay. */
+  desktop?: { summary: string; needs?: string; linux?: string; shots: Shot[] };
 }
 
 const images = import.meta.glob<ImageMetadata>('../assets/shots/*.png', { eager: true, import: 'default' });
@@ -49,6 +52,15 @@ export const apps: App[] = [
       { image: shot('explorer-fotos'), caption: 'En cuadrícula', alt: 'Carpeta Viaje en cuadrícula, con cuatro fotos.' },
       { image: shot('explorer-conexion'), caption: 'Conexión de red', alt: 'Formulario de conexión nueva por SMB, SFTP o FTP.' },
     ],
+    desktop: {
+      summary: 'Con pestañas, dos paneles y teclado. Usa la papelera del sistema y hace lo mismo que en el móvil, salvo ver los detalles de los APK.',
+      needs: 'Las copias automáticas solo se hacen con la app abierta.',
+      linux: 'Para ver vídeos y oír música hace falta VLC.',
+      shots: [
+        { image: shot('explorer-pc'), caption: 'Una carpeta', alt: 'Explorer en el ordenador: carpetas, unidades y etiquetas a la izquierda, y los archivos de la carpeta personal.' },
+        { image: shot('explorer-pc-cuadricula'), caption: 'En cuadrícula', alt: 'Carpeta Imágenes en cuadrícula, con una carpeta y dos imágenes.' },
+      ],
+    },
   },
   {
     id: 'lectio',
@@ -108,6 +120,17 @@ export const apps: App[] = [
       { image: shot('vinilo-albumes'), caption: 'Álbumes', alt: 'Tres álbumes en cuadrícula.' },
       { image: shot('vinilo-ecualizador'), caption: 'Ecualizador', alt: 'Ecualizador con cinco bandas y refuerzo de graves.' },
     ],
+    desktop: {
+      summary: 'La música del ordenador, con listas, cola, letras, ecualizador de diez bandas y temporizador.',
+      needs: 'Entre canción y canción puede haber un corte muy breve.',
+      linux: 'Hace falta VLC para reproducir.',
+      shots: [
+        { image: shot('vinilo-pc'), caption: 'Canciones', alt: 'Vinilo en el ordenador: siete canciones y, abajo, los controles de la que suena.' },
+        { image: shot('vinilo-pc-letra'), caption: 'Letra', alt: 'Carátula y letra de Marea baja, con la línea que suena resaltada.' },
+        { image: shot('vinilo-pc-artista'), caption: 'Un artista', alt: 'Página de Lucía Ferrer, con dos álbumes y sus canciones.' },
+        { image: shot('vinilo-pc-ecualizador'), caption: 'Ecualizador', alt: 'Ecualizador de diez bandas con el ajuste Rock.' },
+      ],
+    },
   },
   {
     id: 'surco',
@@ -127,7 +150,15 @@ export const apps: App[] = [
       { image: shot('surco-artista'), caption: 'Un artista', alt: 'Discos y sencillos de un artista, y la opción de descargar toda su música.' },
       { image: shot('surco-ajustes'), caption: 'Ajustes', alt: 'Ajustes de Surco: formato, solo con Wi-Fi y letras.' },
     ],
-    needs: 'Necesita una cuenta Premium de Spotify y un móvil de 64 bits (arm64). Descargar de YouTube va contra sus condiciones: úsala solo con música que tengas derecho a copiar.',
+    desktop: {
+      summary: 'Lo mismo que en el móvil, con los archivos en la carpeta que elijas.',
+      needs: 'Usa yt-dlp y FFmpeg: si no los tienes, se ofrece a descargarlos.',
+      shots: [
+        { image: shot('surco-pc'), caption: 'Descargas', alt: 'Surco en el ordenador: dos canciones bajando, una con problemas, una en espera y una descargada.' },
+        { image: shot('surco-pc-buscar'), caption: 'Buscar', alt: 'Búsqueda de canciones, con el estado de cada descarga.' },
+      ],
+    },
+    needs: 'Necesita una cuenta Premium de Spotify y, en Android, un móvil de 64 bits (arm64). Descargar de YouTube va contra sus condiciones: úsala solo con música que tengas derecho a copiar.',
   },
   {
     id: 'criba',
@@ -204,6 +235,25 @@ export const hasDownloads = Object.keys(releases).length > 0;
 /** Los APK están en GitHub Releases: en git, cada versión pesaría para siempre. */
 export const download = ({ version, file }: Release) =>
   `https://github.com/enrikku/MyNothingWeb/releases/download/v${version}/${file}`;
+
+interface DesktopFile {
+  file: string;
+  bytes: number;
+  sha256: string;
+}
+
+interface DesktopRelease {
+  version: string;
+  windows: DesktopFile;
+  linux: DesktopFile;
+}
+
+/** Los paquetes para ordenador de una app; undefined si no hay. */
+export const desktopRelease = (id: GlyphName) => (desktopReleases as Partial<Record<GlyphName, DesktopRelease>>)[id];
+
+/** Van en sus propias Releases, porque sus versiones no siguen las de Android. */
+export const downloadDesktop = (version: string, { file }: DesktopFile) =>
+  `https://github.com/enrikku/MyNothingWeb/releases/download/desktop-v${version}/${file}`;
 
 export const url = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 
