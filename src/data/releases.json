@@ -42,11 +42,11 @@
     "date": "2026-12-21"
   },
   "huella": {
-    "file": "huella-1.0.1.apk",
-    "version": "1.0.1",
-    "bytes": 3767531,
-    "sha256": "7805c77af88955d5ed4c4bb2e91ffbdfd7ba7758306ca3ed1a4326d9be271575",
-    "date": "2026-12-21"
+    "file": "huella-1.0.2.apk",
+    "version": "1.0.2",
+    "bytes": 3836927,
+    "sha256": "855eb9b1718c7603ebc6af37e6580baab2a4768321c84cabfb23d2cbc9434a0a",
+    "date": "2026-12-23"
   },
   "iconpack": {
     "file": "lacre-1.0.1.apk",

@@ -183,10 +183,11 @@ export const apps: App[] = [
     id: 'huella',
     slug: 'huella',
     name: 'Huella',
-    summary: 'Graba tus rutas a pie, corriendo, en bici o por el monte, sin mapas ni Internet.',
+    summary: 'Graba tus rutas a pie, corriendo, en bici o por el monte y cuenta los pasos de cada día, sin mapas ni Internet.',
     features: [
       { title: 'Cuatro actividades', text: 'Andar, correr, bici y monte. Ves el tiempo, la distancia, el ritmo o la velocidad y el desnivel mientras grabas.' },
       { title: 'El recorrido, en puntos', text: 'Dibuja el trazado de la ruta sin mapa, así que funciona sin cobertura y no gasta datos.' },
+      { title: 'Pasos de cada día', text: 'Si lo activas, cuenta siempre los pasos y calcula los kilómetros, también con la app cerrada. Todo queda en el móvil, con un registro por días.' },
       { title: 'Pausa automática', text: 'El tiempo se para cuando te paras, como en un semáforo. Graba con la pantalla apagada y, si Android cierra la app, la ruta sigue ahí.' },
       { title: 'Estadísticas', text: 'Kilómetros por semana, mes o año, por actividad, y tus récords. Cada ruta tiene su perfil de altitud y sus parciales por kilómetro.' },
       { title: 'GPX y widget', text: 'Exporta tus rutas en GPX e importa las de otras apps. Desde la pantalla de inicio, los kilómetros de la semana y un botón para empezar.' },
@@ -197,7 +198,7 @@ export const apps: App[] = [
       { image: shot('huella-ruta'), caption: 'Una ruta', alt: 'Una ruta de monte con su trazado, sus cifras y el perfil de altitud.' },
       { image: shot('huella-estadisticas'), caption: 'Estadísticas', alt: 'Kilómetros por semana en barras de puntos y los récords.' },
     ],
-    needs: 'Usa el GPS del móvil: pide la ubicación precisa mientras usas la app y, para el aviso de la grabación, las notificaciones.',
+    needs: 'Usa el GPS del móvil: pide la ubicación precisa mientras usas la app y, para los avisos, las notificaciones. Los pasos son opcionales: piden el permiso de actividad física y un móvil con contador de pasos.',
   },
   {
     id: 'iconpack',
