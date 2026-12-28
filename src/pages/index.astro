@@ -2,11 +2,16 @@
 import AppCard from '../components/AppCard.astro';
 import Glyph from '../components/Glyph.astro';
 import Base from '../layouts/Base.astro';
-import { apps, desktopRelease, hasDownloads } from '../data/apps';
+import { apps as all, desktopRelease, hasDownloads, onAndroid } from '../data/apps';
 import { glyph } from '../data/glyphs';
 
-const desktop = apps.filter(({ id }) => desktopRelease(id)).map(({ name }) => name);
-const onDesktop = desktop.length > 0 && `${new Intl.ListFormat('es').format(desktop)}, también para Windows y Linux.`;
+// Las que solo son de ordenador, cuando se puedan descargar.
+const apps = all.filter((app) => onAndroid(app) || desktopRelease(app.id));
+const list = (some: typeof apps) => new Intl.ListFormat('es').format(some.map(({ name }) => name));
+const desktop = apps.filter(({ id }) => desktopRelease(id));
+const both = desktop.filter(onAndroid);
+const only = desktop.filter((app) => !onAndroid(app));
+const onDesktop = [both.length > 0 && `${list(both)}, también para Windows y Linux.`, only.length > 0 && `${list(only)}, solo para Windows y Linux.`].filter(Boolean).join(' ');
 const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
 ---
 

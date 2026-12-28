@@ -1,5 +1,5 @@
 ---
-import { desktopRelease, url, type App } from '../data/apps';
+import { desktopRelease, onAndroid, url, type App } from '../data/apps';
 import Glyph from './Glyph.astro';
 
 interface Props {
@@ -14,7 +14,7 @@ const { app } = Astro.props;
   <span class="text">
     <strong>{app.name}</strong>
     <span class="summary">{app.summary}</span>
-    {desktopRelease(app.id) && <span class="systems">Android · Windows · Linux</span>}
+    {desktopRelease(app.id) && <span class="systems">{onAndroid(app) && 'Android · '}Windows · Linux</span>}
   </span>
 </a>
 

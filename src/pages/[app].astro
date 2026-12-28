@@ -6,7 +6,7 @@ import Glyph from '../components/Glyph.astro';
 import InstallGuide from '../components/InstallGuide.astro';
 import SurcoSetup from '../components/SurcoSetup.astro';
 import Base from '../layouts/Base.astro';
-import { apps, desktopRelease, download, megabytes, release, url, type App } from '../data/apps';
+import { apps, desktopRelease, download, megabytes, onAndroid, release, url, type App } from '../data/apps';
 
 export const getStaticPaths = () => apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
 
@@ -49,19 +49,30 @@ const hasDesktop = app.desktop !== undefined && desktopRelease(app.id) !== undef
           </>
         )
       }
+      {
+        !onAndroid(app) && hasDesktop && (
+          <p class="actions">
+            <a class="button" href="#ordenador">
+              Descargar {app.name}
+            </a>
+          </p>
+        )
+      }
     </div>
   </header>
 
-  <section class="shots" aria-label="Capturas" tabindex="0">
-    {
-      app.shots.map(({ image, caption, alt }) => (
-        <figure>
-          <Image src={image} alt={alt} widths={[260, 390, 520]} sizes="260px" />
-          <figcaption>{caption}</figcaption>
-        </figure>
-      ))
-    }
-  </section>
+  {
+    onAndroid(app) && (
+      <section class="shots" aria-label="Capturas" tabindex="0">
+        {app.shots.map(({ image, caption, alt }) => (
+          <figure>
+            <Image src={image} alt={alt} widths={[260, 390, 520]} sizes="260px" />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </section>
+    )
+  }
 
   <section class="guide">
     <h2>Qué hace</h2>

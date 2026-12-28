@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const source = 'enrikku/MyNothingDesktop';
-const apps = ['explorer', 'vinilo', 'surco'];
+const apps = ['explorer', 'vinilo', 'surco', 'tareas'];
 const gh = (...args) => execFileSync('gh', args, { cwd: web, encoding: 'utf8' });
 
 const version = process.argv[2] ?? JSON.parse(gh('release', 'view', '-R', source, '--json', 'tagName')).tagName.slice(1);
@@ -39,7 +39,7 @@ if (published) {
   }
   console.log(`${tag}: ya estaba completa`);
 } else {
-  const notes = 'Explorer, Vinilo y Surco para Windows y Linux. Descarga cada app desde su página, con las instrucciones: https://mynothing.vercel.app';
+  const notes = 'Explorer, Vinilo, Surco y Tareas para Windows y Linux. Descarga cada app desde su página, con las instrucciones: https://mynothing.vercel.app';
   const paths = files.map(({ file }) => join(folder, file));
   // La última sigue siendo la de Android.
   gh('release', 'create', tag, ...paths, '--target', 'main', '--title', `MyNothing para Windows y Linux ${version}`, '--notes', notes, '--latest=false');

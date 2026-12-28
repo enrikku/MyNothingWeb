@@ -16,6 +16,7 @@ export interface App {
   name: string;
   summary: string;
   features: { title: string; text: string }[];
+  /** Las del móvil; vacío si no hay versión de Android. */
   shots: Shot[];
   /** Lo que hay que tener o saber antes de descargarla. */
   needs?: string;
@@ -217,7 +218,33 @@ export const apps: App[] = [
     ],
     needs: 'Los iconos se instalan como una app aparte, así que Android te pedirá permitir que Lacre instale apps. Hace falta un launcher que admita paquetes de iconos.',
   },
+  {
+    id: 'tareas',
+    slug: 'tareas',
+    name: 'Tareas',
+    summary: 'Qué gasta de verdad cada programa del ordenador, y cómo pararlo.',
+    features: [
+      { title: 'Cada programa, con lo suyo', text: 'Teams, Outlook y otros se reparten en muchos procesos de WebView2. Tareas los suma al programa que los abre, para que veas lo que gasta de verdad.' },
+      { title: 'Finalizar', text: 'Cierra un programa con todos sus procesos. El botón dice cuántos son y, si alguno es del sistema, avisa antes.' },
+      { title: 'Rendimiento', text: 'Procesador, memoria, discos y red en gráficas de puntos, y el uso de cada núcleo. En Windows, también la tarjeta gráfica.' },
+      { title: 'Inicio y servicios', text: 'Elige qué se abre al iniciar sesión, y arranca, detén o reinicia servicios.' },
+      { title: 'A mano', text: 'Puede quedarse junto al reloj, con el uso del procesador en el icono, o siempre visible sobre las demás ventanas.' },
+    ],
+    shots: [],
+    desktop: {
+      summary: 'Un administrador de tareas que se abre sin permisos especiales.',
+      needs: 'Para cambiar servicios o cerrar programas de otros usuarios, Windows pide permiso de administrador. En Linux no enseña el uso de la tarjeta gráfica ni qué programas tienen ventana.',
+      shots: [
+        { image: shot('tareas-pc'), caption: 'Procesos', alt: 'Tareas con Microsoft Teams desplegado: sus cinco procesos, cuatro de ellos de WebView2, con lo que gasta cada uno.' },
+        { image: shot('tareas-pc-rendimiento'), caption: 'Rendimiento', alt: 'Uso del procesador en una gráfica de puntos, y el de cada núcleo.' },
+        { image: shot('tareas-pc-inicio'), caption: 'Inicio', alt: 'Programas que se abren al iniciar sesión, con un interruptor para cada uno.' },
+      ],
+    },
+  },
 ];
+
+/** Las que tienen versión para el móvil. */
+export const onAndroid = ({ shots }: App) => shots.length > 0;
 
 interface Release {
   file: string;
