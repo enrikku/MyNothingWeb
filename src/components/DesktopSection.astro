@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import { desktopRelease, desktopSystems, downloadDesktop, megabytes, type App } from '../data/apps';
 import Command from './Command.astro';
+import Shots from './Shots.astro';
 
 interface Props {
   app: App;
@@ -42,16 +42,8 @@ const program = app.id === 'explorer' ? 'MyNothing.Explorer' : app.name;
     }
   </ul>
 
-  <div class="shots" role="group" aria-label="Capturas en el ordenador" tabindex="0">
-    {
-      desktop.shots.map(({ image, caption, alt }) => (
-        <figure>
-          <Image src={image} alt={alt} widths={[340, 680, 1040]} sizes="(max-width: 700px) 86vw, 620px" />
-          <figcaption>{caption}</figcaption>
-        </figure>
-      ))
-    }
-  </div>
+  {/* En un ordenador ya han salido arriba. */}
+  <Shots shots={desktop.shots} label="Capturas en el ordenador" wide only="other" />
 </section>
 
 <section class="guide" id="abrir-windows">
@@ -134,30 +126,5 @@ const program = app.id === 'explorer' ? 'MyNothing.Explorer' : app.name;
   details code {
     overflow-wrap: anywhere;
     font-family: var(--mono);
-  }
-  .shots {
-    display: flex;
-    gap: var(--lg);
-    padding-bottom: var(--md);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-  }
-  figure {
-    flex: none;
-    width: min(620px, 86vw);
-    margin: 0;
-    scroll-snap-align: start;
-  }
-  figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--outline);
-    border-radius: 14px;
-  }
-  figcaption {
-    margin-top: var(--sm);
-    color: var(--muted);
-    font-size: 0.9375rem;
   }
 </style>

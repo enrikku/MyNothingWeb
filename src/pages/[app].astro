@@ -1,11 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import AppNews from '../components/AppNews.astro';
 import DesktopSection from '../components/DesktopSection.astro';
 import DownloadButtons from '../components/DownloadButtons.astro';
 import GastosSetup from '../components/GastosSetup.astro';
 import Glyph from '../components/Glyph.astro';
 import InstallGuide from '../components/InstallGuide.astro';
+import Shots from '../components/Shots.astro';
 import SurcoSetup from '../components/SurcoSetup.astro';
 import Base from '../layouts/Base.astro';
 import { apps, desktopRelease, onAndroid, release, url, type App } from '../data/apps';
@@ -37,18 +37,8 @@ const hasDesktop = app.desktop !== undefined && desktopRelease(app.id) !== undef
     </div>
   </header>
 
-  {
-    onAndroid(app) && (
-      <section class="shots" aria-label="Capturas" tabindex="0">
-        {app.shots.map(({ image, caption, alt }) => (
-          <figure>
-            <Image src={image} alt={alt} widths={[260, 390, 520]} sizes="260px" />
-            <figcaption>{caption}</figcaption>
-          </figure>
-        ))}
-      </section>
-    )
-  }
+  {hasDesktop && <Shots shots={app.desktop!.shots} label="Capturas en el ordenador" wide only="pc" />}
+  {onAndroid(app) && <Shots shots={app.shots} label="Capturas en el móvil" />}
 
   <section class="guide">
     <h2>Qué hace</h2>
@@ -104,31 +94,6 @@ const hasDesktop = app.desktop !== undefined && desktopRelease(app.id) !== undef
     max-width: 60ch;
     margin-top: var(--md);
     color: var(--muted);
-  }
-  .shots {
-    display: flex;
-    gap: var(--lg);
-    padding-bottom: var(--md);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-  }
-  figure {
-    flex: none;
-    width: min(260px, 66vw);
-    margin: 0;
-    scroll-snap-align: start;
-  }
-  figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--outline);
-    border-radius: 22px;
-  }
-  figcaption {
-    margin-top: var(--sm);
-    color: var(--muted);
-    font-size: 0.9375rem;
   }
   dl {
     display: grid;

@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { App } from '../data/apps';
+
+interface Props {
+  shots: App['shots'];
+  label: string;
+  /** Las de ordenador, que son apaisadas. */
+  wide?: boolean;
+  /** Dónde se ven: solo en un ordenador con Windows o Linux, o solo en lo demás. Sin nada, siempre. */
+  only?: 'pc' | 'other';
+}
+
+const { shots, label, wide = false, only } = Astro.props;
+const size = wide ? { widths: [340, 680, 1040], sizes: '(max-width: 700px) 86vw, 620px' } : { widths: [260, 390, 520], sizes: '260px' };
+---
+
+<div class:list={['shots', { wide }, only]} role="group" aria-label={label} tabindex="0">
+  {
+    shots.map(({ image, caption, alt }) => (
+      <figure>
+        <Image src={image} alt={alt} {...size} />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .shots {
+    display: flex;
+    gap: var(--lg);
+    padding-bottom: var(--md);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .shots + .shots {
+    margin-top: var(--xl);
+  }
+  .pc,
+  :global([data-system='windows']) .other,
+  :global([data-system='linux']) .other {
+    display: none;
+  }
+  :global([data-system='windows']) .pc,
+  :global([data-system='linux']) .pc {
+    display: flex;
+  }
+  figure {
+    flex: none;
+    width: min(260px, 66vw);
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .wide figure {
+    width: min(620px, 86vw);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--outline);
+    border-radius: 22px;
+  }
+  .wide img {
+    border-radius: 14px;
+  }
+  figcaption {
+    margin-top: var(--sm);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+</style>
