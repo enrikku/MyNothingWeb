@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import { apps, url } from '../data/apps';
+import { day, news } from '../data/news';
+---
+
+<Base title="Novedades · MyNothing" description="Qué ha cambiado en cada versión de las apps de MyNothing.">
+  <a class="back" href={url('')}>← Todas las apps</a>
+  <header>
+    <h1>Novedades</h1>
+    <p>Las apps no buscan versiones nuevas por su cuenta. Aquí ves qué cambia en cada una, por si te compensa actualizar.</p>
+  </header>
+  {
+    news.map(({ system, version, date, all, apps: notes = {} }) => (
+      <section class="guide">
+        <div>
+          <h2>{version}</h2>
+          <p class="when">
+            {system} · <time datetime={date}>{day(date)}</time>
+          </p>
+        </div>
+        <dl>
+          {all && (
+            <div>
+              <dt>Todas las apps</dt>
+              <dd>{all}</dd>
+            </div>
+          )}
+          {apps
+            .filter(({ id }) => notes[id])
+            .map(({ id, slug, name }) => (
+              <div>
+                <dt>
+                  <a href={url(`${slug}/`)}>{name}</a>
+                </dt>
+                {notes[id]!.map((note) => (
+                  <dd>{note}</dd>
+                ))}
+              </div>
+            ))}
+        </dl>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: var(--md);
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--text);
+  }
+  header {
+    padding-block: var(--xl) 0;
+  }
+  h1 {
+    font: 900 clamp(2.75rem, 8vw, 5rem) / 0.95 var(--dots);
+  }
+  header p {
+    max-width: 50ch;
+    margin-top: var(--md);
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+  .guide {
+    padding-top: clamp(40px, 6vw, 72px);
+  }
+  .when {
+    margin-top: var(--sm);
+    color: var(--muted);
+    font: 400 0.8125rem var(--mono);
+  }
+  dl {
+    display: grid;
+    gap: var(--lg);
+    margin: 0;
+  }
+  dt {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  dd {
+    max-width: 62ch;
+    margin: var(--xs) 0 0;
+    color: var(--muted);
+  }
+</style>

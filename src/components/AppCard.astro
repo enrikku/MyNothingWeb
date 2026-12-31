@@ -10,9 +10,9 @@ const { app } = Astro.props;
 ---
 
 <a href={url(`${app.slug}/`)} data-app={app.id}>
-  <Glyph name={app.id} class="icon" />
+  <Glyph name={app.id} class="icon" transition={`icono-${app.id}`} />
   <span class="text">
-    <strong>{app.name}</strong>
+    <strong style={`view-transition-name: nombre-${app.id}`}>{app.name}</strong>
     <span class="summary">{app.summary}</span>
     {desktopRelease(app.id) && <span class="systems">{onAndroid(app) && 'Android · '}Windows · Linux</span>}
   </span>
@@ -46,6 +46,7 @@ const { app } = Astro.props;
   }
   strong {
     display: block;
+    width: fit-content;
     font: 800 1.625rem/1.1 var(--dots);
   }
   .summary {

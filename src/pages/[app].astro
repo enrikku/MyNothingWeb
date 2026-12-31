@@ -1,12 +1,14 @@
 ---
 import { Image } from 'astro:assets';
+import AppNews from '../components/AppNews.astro';
 import DesktopSection from '../components/DesktopSection.astro';
+import DownloadButtons from '../components/DownloadButtons.astro';
 import GastosSetup from '../components/GastosSetup.astro';
 import Glyph from '../components/Glyph.astro';
 import InstallGuide from '../components/InstallGuide.astro';
 import SurcoSetup from '../components/SurcoSetup.astro';
 import Base from '../layouts/Base.astro';
-import { apps, desktopRelease, download, megabytes, onAndroid, release, url, type App } from '../data/apps';
+import { apps, desktopRelease, onAndroid, release, url, type App } from '../data/apps';
 
 export const getStaticPaths = () => apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
 
@@ -23,41 +25,15 @@ const hasDesktop = app.desktop !== undefined && desktopRelease(app.id) !== undef
   <a class="back" href={url('')}>← Todas las apps</a>
 
   <header>
-    <Glyph name={app.id} class="icon" />
+    <Glyph name={app.id} class="icon" transition={`icono-${app.id}`} />
     <div>
-      <h1>{app.name}</h1>
+      <h1 style={`view-transition-name: nombre-${app.id}`}>{app.name}</h1>
       <p class="summary">{app.summary}</p>
       {app.needs && <p class="needs">{app.needs}</p>}
-      {
-        apk && (
-          <>
-            <p class="actions">
-              <a class="button" href={download(apk)}>
-                Descargar {hasDesktop ? 'para Android' : app.name}
-              </a>
-              {hasDesktop && <a href="#ordenador">Para Windows y Linux</a>}
-              {app.id === 'gastos' && <a href="#supabase">Cómo ponerla en marcha</a>}
-              {app.id === 'surco' && <a href="#spotify">Cómo conectarla</a>}
-            </p>
-            <p class="data">
-              Versión {apk.version} · {megabytes(apk.bytes)} · Android 12 o posterior
-            </p>
-            <details>
-              <summary>Huella SHA-256</summary>
-              <code>{apk.sha256}</code>
-            </details>
-          </>
-        )
-      }
-      {
-        !onAndroid(app) && hasDesktop && (
-          <p class="actions">
-            <a class="button" href="#ordenador">
-              Descargar {app.name}
-            </a>
-          </p>
-        )
-      }
+      <DownloadButtons app={app}>
+        {app.id === 'gastos' && <a href="#supabase">Cómo ponerla en marcha</a>}
+        {app.id === 'surco' && <a href="#spotify">Cómo conectarla</a>}
+      </DownloadButtons>
     </div>
   </header>
 
@@ -92,6 +68,7 @@ const hasDesktop = app.desktop !== undefined && desktopRelease(app.id) !== undef
   {hasDesktop && <DesktopSection app={app} />}
   {app.id === 'gastos' && <GastosSetup />}
   {app.id === 'surco' && <SurcoSetup />}
+  <AppNews app={app} />
 </Base>
 
 <style>
@@ -114,6 +91,7 @@ const hasDesktop = app.desktop !== undefined && desktopRelease(app.id) !== undef
     padding-block: var(--xl) var(--xxl);
   }
   h1 {
+    width: fit-content;
     font: 900 clamp(3rem, 8vw, 5rem) / 0.95 var(--dots);
   }
   .summary {
@@ -126,31 +104,6 @@ const hasDesktop = app.desktop !== undefined && desktopRelease(app.id) !== undef
     max-width: 60ch;
     margin-top: var(--md);
     color: var(--muted);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--md) var(--lg);
-    margin-top: var(--lg);
-  }
-  .data {
-    margin-top: var(--md);
-    color: var(--muted);
-    font: 400 0.8125rem var(--mono);
-  }
-  details {
-    color: var(--muted);
-    font-size: 0.8125rem;
-  }
-  summary {
-    min-height: 32px;
-    line-height: 32px;
-    cursor: pointer;
-  }
-  details code {
-    overflow-wrap: anywhere;
-    font-family: var(--mono);
   }
   .shots {
     display: flex;

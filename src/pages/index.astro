@@ -49,7 +49,7 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
   <p class="hidden" role="status"></p>
 
   <nav aria-label="Apps" data-shapes={JSON.stringify(shapes)}>
-    <ul>{apps.map((app) => <li data-systems={systemsOf(app).join(' ')}><AppCard app={app} /></li>)}</ul>
+    <ul>{apps.map((app) => <li data-systems={systemsOf(app).join(' ')} style={`--tarjeta: tarjeta-${app.id}`}><AppCard app={app} /></li>)}</ul>
   </nav>
 </Base>
 
@@ -99,8 +99,29 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
   const initial = options.find(({ value }) => value === wanted);
   if (initial) initial.checked = true;
 
+  // Las tarjetas se recolocan a la vista. El navegador tiene que ver el antes, y al avisar del cambio ya está hecho: se deshace un momento.
+  const list = document.querySelector('nav[data-shapes]')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = options.find(({ checked }) => checked)!;
+  function animate(option: HTMLInputElement) {
+    const previous = current;
+    current = option;
+    if (!document.startViewTransition || still.matches) return;
+    previous.checked = true;
+    list.classList.add('moving');
+    const transition = document.startViewTransition(() => {
+      current.checked = true;
+    });
+    // Si se elige otro antes de acabar, esta se corta: no es un error.
+    transition.ready.catch(() => {});
+    transition.finished.finally(() => {
+      if (current === option) list.classList.remove('moving');
+    });
+  }
+
   options.forEach((option) =>
     option.addEventListener('change', () => {
+      animate(option);
       const address = new URL(location.href);
       if (option.value === 'todos') address.searchParams.delete('sistema');
       else address.searchParams.set('sistema', option.value);
@@ -191,6 +212,14 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
   .filter:has([value='windows']:checked) ~ nav li:not([data-systems~='windows']),
   .filter:has([value='linux']:checked) ~ nav li:not([data-systems~='linux']) {
     display: none;
+  }
+  /* Solo mientras se filtra: al cambiar de página, lo que viaja es el icono y el nombre. */
+  .moving li {
+    view-transition-name: var(--tarjeta);
+  }
+  .moving li :global(.icon),
+  .moving li :global(strong) {
+    view-transition-name: none !important;
   }
   ul {
     display: grid;

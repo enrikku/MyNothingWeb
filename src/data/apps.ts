@@ -39,7 +39,7 @@ export const apps: App[] = [
     id: 'explorer',
     slug: 'explorer',
     name: 'Explorer',
-    summary: 'Los archivos del móvil, de la tarjeta y de otros equipos de tu red.',
+    summary: 'Tus archivos, los de la tarjeta y los de otros equipos de tu red.',
     features: [
       { title: 'Organizar sin miedo', text: 'Copia, mueve y renombra con papelera y deshacer. Hay panel doble para trabajar con dos carpetas a la vez.' },
       { title: 'Comprimidos', text: 'Entra en los ZIP, RAR y 7z como si fueran carpetas, sin extraerlos.' },
@@ -67,7 +67,7 @@ export const apps: App[] = [
     id: 'lectio',
     slug: 'lectio',
     name: 'Lectio',
-    summary: 'Lector de EPUB, FB2, PDF y TXT que guarda la biblioteca en el móvil.',
+    summary: 'Lector de EPUB, FB2, PDF y TXT, con toda tu biblioteca y sin Internet.',
     features: [
       { title: 'Tu biblioteca', text: 'Elige una carpeta y Lectio la mantiene al día. Ordena por autor, serie o colecciones propias.' },
       { title: 'Lectura a tu gusto', text: 'Cambia tipografía, márgenes, temas, brillo y la forma de pasar página.' },
@@ -99,7 +99,7 @@ export const apps: App[] = [
       { title: 'Apuntar rápido', text: 'Importe, concepto y categoría. Recuerda los conceptos que repites y detecta los pagos de Google Wallet.' },
       { title: 'Gastos fijos', text: 'Suscripciones, alquiler y facturas se apuntan solos cuando pasa el día del cobro.' },
       { title: 'El banco', text: 'Importa el Excel del banco, clasifica los movimientos con reglas y mira resúmenes, evolución y calendario.' },
-      { title: 'Cifrado', text: 'Los datos se cifran en el móvil con tu contraseña. Supabase solo guarda textos ilegibles.' },
+      { title: 'Cifrado', text: 'Los datos se cifran en tu dispositivo con tu contraseña. Supabase solo guarda textos ilegibles.' },
       { title: 'Sin conexión', text: 'Funciona sin Internet y sincroniza después. Tiene widgets y bloqueo con huella.' },
     ],
     shots: [
@@ -127,16 +127,16 @@ export const apps: App[] = [
     id: 'vinilo',
     slug: 'vinilo',
     name: 'Vinilo',
-    summary: 'La música guardada en el móvil, sin cuentas ni Internet.',
+    summary: 'Tu propia música, sin cuentas ni Internet.',
     features: [
-      { title: 'Biblioteca', text: 'Canciones, álbumes, artistas, carpetas y listas, al día con los archivos del móvil.' },
+      { title: 'Biblioteca', text: 'Canciones, álbumes, artistas, carpetas y listas, al día con tus archivos.' },
       { title: 'Listas que se hacen solas', text: 'Las más escuchadas, las añadidas hace poco y las que llevan dos meses sin sonar.' },
       { title: 'Letras', text: 'De archivos .lrc o del propio MP3. Con tiempos, siguen la canción y puedes saltar a una línea.' },
       { title: 'Sonido', text: 'Ecualizador, refuerzo de graves y paso de una canción a otra sin cortes. Si quieres, iguala el volumen de todas las canciones.' },
       { title: 'Temporizador', text: 'Para la música después de un rato o al acabar la canción.' },
       { title: 'A mano', text: 'Widget y controles en la notificación y la pantalla de bloqueo.' },
       { title: 'En el coche', text: 'Tus listas, álbumes y artistas en Android Auto. Como no viene de Google Play, antes hay que permitir los orígenes desconocidos en sus ajustes de desarrollador.' },
-      { title: 'Copia de seguridad', text: 'Guarda en un archivo tus listas, escuchas y ajustes, y recupéralos en otro móvil. La música no va incluida.' },
+      { title: 'Copia de seguridad', text: 'Guarda en un archivo tus listas, escuchas y ajustes, y recupéralos en otro dispositivo. La música no va incluida.' },
     ],
     shots: [
       { image: shot('vinilo'), caption: 'Biblioteca', alt: 'Biblioteca de Vinilo con ocho canciones de tres álbumes; suena Calle mojada.' },
@@ -162,7 +162,7 @@ export const apps: App[] = [
     id: 'surco',
     slug: 'surco',
     name: 'Surco',
-    summary: 'Busca música en Spotify, la encuentra en YouTube y la guarda en el móvil.',
+    summary: 'Busca música en Spotify, la encuentra en YouTube y la guarda en tus archivos.',
     features: [
       { title: 'Buscar', text: 'Canciones, discos, artistas y listas. También abre enlaces de Spotify, pegados o compartidos.' },
       { title: 'De una vez', text: 'Descarga una lista o toda la música de un artista, sin repetir canciones.' },
@@ -330,6 +330,11 @@ interface DesktopRelease {
 
 /** Los paquetes para ordenador de una app; undefined si no hay. */
 export const desktopRelease = (id: GlyphName) => (desktopReleases as Partial<Record<GlyphName, DesktopRelease>>)[id];
+
+export const desktopSystems = [
+  { id: 'windows', name: 'Windows', detail: 'Windows 10 u 11, de 64 bits' },
+  { id: 'linux', name: 'Linux', detail: 'x64, con escritorio' },
+] as const;
 
 /** Van en sus propias Releases, porque no siempre se publican a la vez que las de Android. */
 export const downloadDesktop = (version: string, { file }: DesktopFile) =>

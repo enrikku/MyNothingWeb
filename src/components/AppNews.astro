@@ -1,0 +1,68 @@
+---
+import type { App } from '../data/apps';
+import { url } from '../data/apps';
+import { day, newsOf } from '../data/news';
+
+interface Props {
+  app: App;
+}
+
+const { items, same } = newsOf(Astro.props.app);
+---
+
+<section class="guide" id="novedades">
+  <div>
+    <h2>Novedades</h2>
+    <p class="lead"><a href={url('novedades/')}>Las de todas las apps</a></p>
+  </div>
+  <div>
+    {same.map((text) => <p class="same">{text}</p>)}
+    <ol>
+      {
+        items.map(({ system, version, date, notes }) => (
+          <li>
+            <h3>
+              {version} <span>{system} · <time datetime={date}>{day(date)}</time></span>
+            </h3>
+            <ul>
+              {notes.map((note) => (
+                <li>{note}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .same {
+    margin-bottom: var(--lg);
+    color: var(--muted);
+  }
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ol {
+    display: grid;
+    gap: var(--lg);
+  }
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  h3 span {
+    margin-left: var(--sm);
+    color: var(--muted);
+    font: 400 0.8125rem var(--mono);
+  }
+  ul li {
+    max-width: 62ch;
+    margin-top: var(--xs);
+    color: var(--muted);
+  }
+</style>

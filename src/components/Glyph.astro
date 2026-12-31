@@ -6,13 +6,15 @@ interface Props {
   /** Enseña también los puntos apagados. */
   grid?: boolean;
   class?: string;
+  /** Nombre para que pase de una página a otra. */
+  transition?: string;
 }
 
-const { name, grid = false, class: className } = Astro.props;
+const { name, grid = false, class: className, transition } = Astro.props;
 const dots = [...glyph(name)].map((kind, i) => ({ kind, x: i % SIZE, y: Math.floor(i / SIZE) }));
 ---
 
-<svg class:list={['glyph', className]} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
+<svg class:list={['glyph', className]} viewBox={`0 0 ${SIZE} ${SIZE}`} style={transition && `view-transition-name: ${transition}`} aria-hidden="true">
   {
     dots
       .filter(({ kind }) => grid || kind !== '.')

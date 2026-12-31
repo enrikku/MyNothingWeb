@@ -1,0 +1,110 @@
+---
+// El botón principal es el del sistema desde el que se mira la página. Están todos en el HTML y el CSS enseña uno (`data-system` lo
+// pone Base.astro); sin JavaScript, el de Android.
+import { desktopRelease, desktopSystems, download, downloadDesktop, megabytes, release, type App } from '../data/apps';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const apk = release(app.id);
+const desktop = app.desktop && desktopRelease(app.id);
+const others = (id: string) => desktopSystems.filter((system) => system.id !== id);
+---
+
+<div class:list={['download', { choice: desktop }]}>
+  {
+    (apk || desktop) && (
+      <div data-for="android">
+        <p class="actions">
+          {apk ? (
+            <a class="button" href={download(apk)}>
+              Descargar {desktop ? 'para Android' : app.name}
+            </a>
+          ) : (
+            <a class="button" href="#ordenador">
+              Descargar {app.name}
+            </a>
+          )}
+          {apk && desktop && <a href="#ordenador">Para Windows y Linux</a>}
+          <slot />
+        </p>
+        {apk && (
+          <>
+            <p class="data">
+              Versión {apk.version} · {megabytes(apk.bytes)} · Android 12 o posterior
+            </p>
+            <details>
+              <summary>Huella SHA-256</summary>
+              <code>{apk.sha256}</code>
+            </details>
+          </>
+        )}
+      </div>
+    )
+  }
+  {
+    desktop &&
+      desktopSystems.map(({ id, name, detail }) => (
+        <div data-for={id}>
+          <p class="actions">
+            <a class="button" href={downloadDesktop(desktop.version, desktop[id])}>
+              Descargar para {name}
+            </a>
+            {others(id).map((other) => (
+              <a href={downloadDesktop(desktop.version, desktop[other.id])}>Para {other.name}</a>
+            ))}
+            {apk && <a href={app.adb ? '#instalar' : download(apk)}>Para Android</a>}
+            <slot />
+          </p>
+          <p class="data">
+            Versión {desktop.version} · {megabytes(desktop[id].bytes)} · {detail}
+          </p>
+          <p class="how">
+            <a href={`#abrir-${id}`}>Cómo abrirla en {name}</a>
+          </p>
+        </div>
+      ))
+  }
+</div>
+
+<style>
+  .choice > :not([data-for='android']),
+  :global([data-system='windows']) .choice > :not([data-for='windows']),
+  :global([data-system='linux']) .choice > :not([data-for='linux']) {
+    display: none;
+  }
+  :global([data-system='windows']) .choice > [data-for='windows'],
+  :global([data-system='linux']) .choice > [data-for='linux'] {
+    display: block;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--md) var(--lg);
+    margin-top: var(--lg);
+  }
+  .data {
+    margin-top: var(--md);
+    color: var(--muted);
+    font: 400 0.8125rem var(--mono);
+  }
+  .how,
+  details {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .how a,
+  summary {
+    display: inline-block;
+    min-height: 32px;
+    line-height: 32px;
+    cursor: pointer;
+  }
+  details code {
+    overflow-wrap: anywhere;
+    font-family: var(--mono);
+  }
+</style>

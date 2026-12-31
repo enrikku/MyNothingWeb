@@ -83,6 +83,20 @@ a:hover {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
+/* Al ir de una página a otra, el icono y el nombre de la app van a su sitio. Donde no existe, se navega como siempre. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
 .button {
   display: inline-flex;
   align-items: center;

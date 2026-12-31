@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { desktopRelease, downloadDesktop, megabytes, type App } from '../data/apps';
+import { desktopRelease, desktopSystems, downloadDesktop, megabytes, type App } from '../data/apps';
 import Command from './Command.astro';
 
 interface Props {
@@ -9,11 +9,9 @@ interface Props {
 
 const { app } = Astro.props;
 const desktop = app.desktop!;
-const { version, windows, linux } = desktopRelease(app.id)!;
-const downloads = [
-  { system: 'Windows', detail: 'Windows 10 u 11, de 64 bits', data: windows },
-  { system: 'Linux', detail: 'x64, con escritorio', data: linux },
-];
+const release = desktopRelease(app.id)!;
+const { version, linux } = release;
+const downloads = desktopSystems.map(({ id, name, detail }) => ({ system: name, detail, data: release[id] }));
 // En Windows, un programa llamado Explorer se confundiría con el del sistema.
 const program = app.id === 'explorer' ? 'MyNothing.Explorer' : app.name;
 ---
@@ -56,7 +54,7 @@ const program = app.id === 'explorer' ? 'MyNothing.Explorer' : app.name;
   </div>
 </section>
 
-<section class="guide">
+<section class="guide" id="abrir-windows">
   <h2>Abrirla en Windows</h2>
   <ol class="steps">
     <li>
@@ -73,7 +71,7 @@ const program = app.id === 'explorer' ? 'MyNothing.Explorer' : app.name;
   </ol>
 </section>
 
-<section class="guide">
+<section class="guide" id="abrir-linux">
   <div>
     <h2>Abrirla en Linux</h2>
     {desktop.linux && <p class="lead">{desktop.linux}</p>}

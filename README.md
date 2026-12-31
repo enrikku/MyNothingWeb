@@ -31,6 +31,11 @@ Tareas solo está allí. Cuando
 haya una Release allí, `npm run desktop` copia sus paquetes a una de aquí (`desktop-v0.1.0`…) y los anota en `src/data/desktop.json`.
 Después, commit y push. Si ese archivo está vacío (`{}`), la web solo habla de Android.
 
+## Novedades
+
+Cada versión que se publica necesita su entrada en `src/data/news.ts`, con lo que nota quien usa la app. Si falta, `npm run build` se
+para y dice cuál es. Salen en la página de cada app y en `/novedades`.
+
 ## Contenido
 
 - La portada enseña una tarjeta por app; cada una lleva a su página (`src/pages/[app].astro`).
