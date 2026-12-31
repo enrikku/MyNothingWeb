@@ -12,6 +12,13 @@ const desktop = apps.filter(({ id }) => desktopRelease(id));
 const both = desktop.filter(onAndroid);
 const only = desktop.filter((app) => !onAndroid(app));
 const onDesktop = [both.length > 0 && `${list(both)}, también para Windows y Linux.`, only.length > 0 && `${list(only)}, solo para Windows y Linux.`].filter(Boolean).join(' ');
+const systems = [
+  { id: 'todos', name: 'Todas', apps },
+  { id: 'android', name: 'Android', apps: apps.filter(onAndroid) },
+  { id: 'windows', name: 'Windows', apps: desktop },
+  { id: 'linux', name: 'Linux', apps: desktop },
+];
+const systemsOf = (app: (typeof apps)[number]) => systems.filter((system) => system.apps.includes(app)).map(({ id }) => id);
 const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
 ---
 
@@ -24,8 +31,25 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
     <Glyph name="explorer" grid class="display" />
   </header>
 
+  {
+    desktop.length > 0 && (
+      <fieldset class="filter">
+        <legend>Sistema</legend>
+        {systems.map(({ id, name, apps }) => (
+          <label>
+            <input type="radio" name="sistema" value={id} checked={id === 'todos'} />
+            <span>
+              {name} <small aria-hidden="true">{apps.length}</small>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+    )
+  }
+  <p class="hidden" role="status"></p>
+
   <nav aria-label="Apps" data-shapes={JSON.stringify(shapes)}>
-    <ul>{apps.map((app) => <li><AppCard app={app} /></li>)}</ul>
+    <ul>{apps.map((app) => <li data-systems={systemsOf(app).join(' ')}><AppCard app={app} /></li>)}</ul>
   </nav>
 </Base>
 
@@ -67,6 +91,25 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
   }
 </script>
 
+<script>
+  // El filtro lo hace el CSS. Aquí, la dirección (para enlazar o volver a él) y el aviso a los lectores de pantalla.
+  const options = [...document.querySelectorAll<HTMLInputElement>('.filter input')];
+  const status = document.querySelector('[role="status"]')!;
+  const wanted = new URLSearchParams(location.search).get('sistema');
+  const initial = options.find(({ value }) => value === wanted);
+  if (initial) initial.checked = true;
+
+  options.forEach((option) =>
+    option.addEventListener('change', () => {
+      const address = new URL(location.href);
+      if (option.value === 'todos') address.searchParams.delete('sistema');
+      else address.searchParams.set('sistema', option.value);
+      history.replaceState(history.state, '', address);
+      status.textContent = `${document.querySelectorAll(`li[data-systems~="${option.value}"]`).length} apps`;
+    }),
+  );
+</script>
+
 <style>
   header {
     display: grid;
@@ -89,6 +132,65 @@ const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
   }
   header :global(.display circle) {
     transition: fill 220ms;
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sm);
+    margin: 0 0 var(--lg);
+    padding: 0;
+    border: 0;
+  }
+  legend,
+  .hidden,
+  .filter input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .filter label {
+    position: relative;
+    cursor: pointer;
+  }
+  .filter span {
+    display: flex;
+    align-items: center;
+    gap: var(--xs);
+    min-height: 44px;
+    padding-inline: 18px;
+    border: 1px solid var(--control);
+    border-radius: 999px;
+    transition:
+      background 220ms,
+      color 220ms;
+  }
+  .filter small {
+    color: var(--muted);
+    font: 400 0.75rem var(--mono);
+  }
+  .filter label:hover span {
+    background: var(--surface-high);
+  }
+  .filter input:checked + span {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--background);
+  }
+  .filter input:checked + span small {
+    color: inherit;
+  }
+  .filter input:focus-visible + span {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+  .filter:has([value='android']:checked) ~ nav li:not([data-systems~='android']),
+  .filter:has([value='windows']:checked) ~ nav li:not([data-systems~='windows']),
+  .filter:has([value='linux']:checked) ~ nav li:not([data-systems~='linux']) {
+    display: none;
   }
   ul {
     display: grid;
