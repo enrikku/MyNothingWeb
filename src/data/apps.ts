@@ -109,10 +109,13 @@ export const apps: App[] = [
     summary: 'La música guardada en el móvil, sin cuentas ni Internet.',
     features: [
       { title: 'Biblioteca', text: 'Canciones, álbumes, artistas, carpetas y listas, al día con los archivos del móvil.' },
+      { title: 'Listas que se hacen solas', text: 'Las más escuchadas, las añadidas hace poco y las que llevan dos meses sin sonar.' },
       { title: 'Letras', text: 'De archivos .lrc o del propio MP3. Con tiempos, siguen la canción y puedes saltar a una línea.' },
-      { title: 'Sonido', text: 'Ecualizador, refuerzo de graves y paso de una canción a otra sin cortes.' },
+      { title: 'Sonido', text: 'Ecualizador, refuerzo de graves y paso de una canción a otra sin cortes. Si quieres, iguala el volumen de todas las canciones.' },
       { title: 'Temporizador', text: 'Para la música después de un rato o al acabar la canción.' },
       { title: 'A mano', text: 'Widget y controles en la notificación y la pantalla de bloqueo.' },
+      { title: 'En el coche', text: 'Tus listas, álbumes y artistas en Android Auto. Como no viene de Google Play, antes hay que permitir los orígenes desconocidos en sus ajustes de desarrollador.' },
+      { title: 'Copia de seguridad', text: 'Guarda en un archivo tus listas, escuchas y ajustes, y recupéralos en otro móvil. La música no va incluida.' },
     ],
     shots: [
       { image: shot('vinilo'), caption: 'Biblioteca', alt: 'Biblioteca de Vinilo con ocho canciones de tres álbumes; suena Calle mojada.' },
@@ -200,6 +203,25 @@ export const apps: App[] = [
       { image: shot('huella-estadisticas'), caption: 'Estadísticas', alt: 'Kilómetros por semana en barras de puntos y los récords.' },
     ],
     needs: 'Usa el GPS del móvil: pide la ubicación precisa mientras usas la app y, para los avisos, las notificaciones. Los pasos son opcionales: piden el permiso de actividad física y un móvil con contador de pasos.',
+  },
+  {
+    id: 'pliego',
+    slug: 'pliego',
+    name: 'Pliego',
+    summary: 'Notas y listas en archivos de texto, en la carpeta que elijas. Sin cuentas ni Internet.',
+    features: [
+      { title: 'Tus notas son archivos', text: 'Cada una es un archivo Markdown (.md). Puedes abrirlas en el ordenador, copiarlas donde quieras y siguen ahí si quitas la app.' },
+      { title: 'Listas', text: 'Marca las casillas sin entrar a editar. En la lista de notas ves cuántas llevas.' },
+      { title: 'Escribir sin pensar en guardar', text: 'Se guarda solo. Hay botones para casillas, puntos y encabezados, y al pulsar Intro la lista sigue.' },
+      { title: 'No pisa nada', text: 'Si otra app cambia una nota mientras la editas, se guardan las dos versiones.' },
+      { title: 'A mano', text: 'Busca en el título y el texto, guarda lo que compartas desde otras apps y ten las últimas notas en un widget.' },
+    ],
+    shots: [
+      { image: shot('pliego'), caption: 'Tus notas', alt: 'Lista de notas de Pliego: Compra, Viaje a Lisboa y otras, con el principio de cada una y las casillas marcadas.' },
+      { image: shot('pliego-lista'), caption: 'Una lista', alt: 'La nota Compra, con dos de sus seis casillas marcadas.' },
+      { image: shot('pliego-nota'), caption: 'Una nota', alt: 'La nota Viaje a Lisboa, con encabezados, una lista y una cita.' },
+      { image: shot('pliego-editar'), caption: 'Escribiendo', alt: 'La misma nota mientras se edita, con los botones de casilla, punto y encabezado.' },
+    ],
   },
   {
     id: 'iconpack',

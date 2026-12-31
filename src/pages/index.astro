@@ -15,11 +15,11 @@ const onDesktop = [both.length > 0 && `${list(both)}, también para Windows y Li
 const shapes = Object.fromEntries(apps.map(({ id }) => [id, glyph(id)]));
 ---
 
-<Base title={onDesktop ? 'MyNothing: apps para Android, Windows y Linux' : 'MyNothing: apps para Android'} description={`Explorer, Lectio, Gastos, Vinilo, Surco, Criba, Huella y Lacre: ocho apps para Android 12 o posterior.${onDesktop ? ` ${onDesktop}` : ''}`}>
+<Base title={onDesktop ? 'MyNothing: apps para Android, Windows y Linux' : 'MyNothing: apps para Android'} description={`Explorer, Lectio, Gastos, Vinilo, Surco, Criba, Huella, Pliego y Lacre: nueve apps para Android 12 o posterior.${onDesktop ? ` ${onDesktop}` : ''}`}>
   <header>
     <div>
       <h1>MyNothing</h1>
-      <p>Ocho apps para Android 12 o posterior.{onDesktop && ` ${onDesktop}`}{hasDownloads ? ' Elige una para verla y descargarla.' : ' Por ahora no se pueden descargar.'}</p>
+      <p>Nueve apps para Android 12 o posterior.{onDesktop && ` ${onDesktop}`}{hasDownloads ? ' Elige una para verla y descargarla.' : ' Por ahora no se pueden descargar.'}</p>
     </div>
     <Glyph name="explorer" grid class="display" />
   </header>

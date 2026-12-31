@@ -21,11 +21,11 @@
     "date": "2026-12-21"
   },
   "vinilo": {
-    "file": "vinilo-1.0.1.apk",
-    "version": "1.0.1",
-    "bytes": 5581407,
-    "sha256": "060a80e60ecfc3897467e67632f7fa2ba52ee7fd34033b0214b4496e89642926",
-    "date": "2026-12-21"
+    "file": "vinilo-1.0.3.apk",
+    "version": "1.0.3",
+    "bytes": 5717004,
+    "sha256": "397664a35cd8cda5ce9327c940ea6dd09be100963c51780e1cec85e49f43e1b5",
+    "date": "2026-12-31"
   },
   "surco": {
     "file": "surco-1.0.1.apk",
@@ -47,6 +47,13 @@
     "bytes": 3836927,
     "sha256": "855eb9b1718c7603ebc6af37e6580baab2a4768321c84cabfb23d2cbc9434a0a",
     "date": "2026-12-23"
+  },
+  "pliego": {
+    "file": "pliego-1.0.3.apk",
+    "version": "1.0.3",
+    "bytes": 4039462,
+    "sha256": "8517a6cc3781c86fc091b71e614a4bc6caf0c0ba127c791b9d1cb3bfae2152c0",
+    "date": "2026-12-31"
   },
   "iconpack": {
     "file": "lacre-1.0.1.apk",
