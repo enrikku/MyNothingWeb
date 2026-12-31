@@ -310,7 +310,7 @@ interface DesktopRelease {
 /** Los paquetes para ordenador de una app; undefined si no hay. */
 export const desktopRelease = (id: GlyphName) => (desktopReleases as Partial<Record<GlyphName, DesktopRelease>>)[id];
 
-/** Van en sus propias Releases, porque sus versiones no siguen las de Android. */
+/** Van en sus propias Releases, porque no siempre se publican a la vez que las de Android. */
 export const downloadDesktop = (version: string, { file }: DesktopFile) =>
   `https://github.com/enrikku/MyNothingWeb/releases/download/desktop-v${version}/${file}`;
 
