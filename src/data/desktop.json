@@ -1,67 +1,93 @@
 {
   "explorer": {
-    "version": "1.0.4",
+    "version": "1.0.5",
     "windows": {
-      "file": "explorer-1.0.4-win-x64.zip",
-      "bytes": 113508501,
-      "sha256": "c7b74400f5c8463a11d8ff6aade1eabaae5abf332797052f720b3007b391415b"
+      "file": "explorer-1.0.5-win-x64.zip",
+      "bytes": 113510265,
+      "sha256": "c0ebbe3a4661d221ddad89dfd2474b66ec8005763dc67003acabb6ed5715e311"
     },
     "linux": {
-      "file": "explorer-1.0.4-linux-x64.tar.gz",
-      "bytes": 65541810,
-      "sha256": "e377da201f263c507b12829adc75bcafc5447d87b22fde0e23e147bc057ceaa8"
+      "file": "explorer-1.0.5-linux-x64.tar.gz",
+      "bytes": 65557813,
+      "sha256": "3030b1f9895413e98c599cb47d44cdbef52adcdd4da42de48c3c17a47ba3b4f9"
+    }
+  },
+  "lectio": {
+    "version": "1.0.5",
+    "windows": {
+      "file": "lectio-1.0.5-win-x64.zip",
+      "bytes": 50276330,
+      "sha256": "9a7d0a1de1aea983313fc8f76258c841813423f1d1b9aee902a33947a445fb2a"
+    },
+    "linux": {
+      "file": "lectio-1.0.5-linux-x64.tar.gz",
+      "bytes": 50195812,
+      "sha256": "0608734b24ebb70f591409b202c6476718575f1427b91dca7f5a3be99dc6fb7f"
+    }
+  },
+  "gastos": {
+    "version": "1.0.5",
+    "windows": {
+      "file": "gastos-1.0.5-win-x64.zip",
+      "bytes": 45782163,
+      "sha256": "5393b70b6c3809fb55e01e4d54bf5407b54c1a492149261f8864a3f80e541e1f"
+    },
+    "linux": {
+      "file": "gastos-1.0.5-linux-x64.tar.gz",
+      "bytes": 45569157,
+      "sha256": "f964da6cf9eee68fa20663a30ec06696574b3fe3739fa7d4ab7c697fa30eaa50"
     }
   },
   "vinilo": {
-    "version": "1.0.4",
+    "version": "1.0.5",
     "windows": {
-      "file": "vinilo-1.0.4-win-x64.zip",
-      "bytes": 94116762,
-      "sha256": "c95fdfe7afc47ee8e410a8d652f07877364e6ff20a999f7c1a3f70411b2a6d2c"
+      "file": "vinilo-1.0.5-win-x64.zip",
+      "bytes": 94118522,
+      "sha256": "5019f8e23c9ed943a5b1320fa178ecbbb1907a03f4d59b7bc816c7ee07e4143f"
     },
     "linux": {
-      "file": "vinilo-1.0.4-linux-x64.tar.gz",
-      "bytes": 45743238,
-      "sha256": "af9e484591082138e44850d1fa62ec6c48663532c83080b570653bd1adfd87b7"
+      "file": "vinilo-1.0.5-linux-x64.tar.gz",
+      "bytes": 45751759,
+      "sha256": "0869ec91b48f8f63c5e42c345d562124642b2f07c4c62ab408909fb8bcb9027b"
     }
   },
   "surco": {
-    "version": "1.0.4",
+    "version": "1.0.5",
     "windows": {
-      "file": "surco-1.0.4-win-x64.zip",
-      "bytes": 45673280,
-      "sha256": "3be528725cd80896bcf4239e56c999076db964dfb45ad530e55f7f3ca28fa36a"
+      "file": "surco-1.0.5-win-x64.zip",
+      "bytes": 45675048,
+      "sha256": "a8f02c40270ae4e1e207fb095ef6772de240cc6d17c0579ac30e1ffdb370bd16"
     },
     "linux": {
-      "file": "surco-1.0.4-linux-x64.tar.gz",
-      "bytes": 45433329,
-      "sha256": "c635c6edbdf42745d8df48578a7881a73b3f2cd76adf3def076023a874b590b0"
+      "file": "surco-1.0.5-linux-x64.tar.gz",
+      "bytes": 45445613,
+      "sha256": "b95d70dc27cc10d940ddfc4c2d1c50643fbe2a7458c0cf52210d987c22015377"
     }
   },
   "tareas": {
-    "version": "1.0.4",
+    "version": "1.0.5",
     "windows": {
-      "file": "tareas-1.0.4-win-x64.zip",
-      "bytes": 45640831,
-      "sha256": "cafa7fd9fdc7d28ae707f88b2715040c60c3834be9679945a8af1318ffe0bbb1"
+      "file": "tareas-1.0.5-win-x64.zip",
+      "bytes": 45642597,
+      "sha256": "331eb534192c12354c66ef63e48686cad2481391e3e59dd42f4af1bbdd0cbd0e"
     },
     "linux": {
-      "file": "tareas-1.0.4-linux-x64.tar.gz",
-      "bytes": 45409333,
-      "sha256": "7597f518b72352edb2feb475efca59ebcd4203f3abdcb5cd6d1d6d8961141f5b"
+      "file": "tareas-1.0.5-linux-x64.tar.gz",
+      "bytes": 45415117,
+      "sha256": "c4e159a84c63b8e032d0ec931ab74a14a3503748d7cc90f849b1e9d9117423cf"
     }
   },
   "pliego": {
-    "version": "1.0.4",
+    "version": "1.0.5",
     "windows": {
-      "file": "pliego-1.0.4-win-x64.zip",
-      "bytes": 45549654,
-      "sha256": "c4698507ec072cd875b4f1f5acd6954b4b930f2014781ad6702883bb7b9d66dc"
+      "file": "pliego-1.0.5-win-x64.zip",
+      "bytes": 45551421,
+      "sha256": "21826054c91f158001bd5836eb62009ed98c04075e47c7623bb5e26ecd7789b7"
     },
     "linux": {
-      "file": "pliego-1.0.4-linux-x64.tar.gz",
-      "bytes": 45322055,
-      "sha256": "9092cad3f8ba308894f525f1e2b9c862fc702300e2def18d04e0b4c8dedd1b14"
+      "file": "pliego-1.0.5-linux-x64.tar.gz",
+      "bytes": 45315975,
+      "sha256": "12d267730e4729c78d4ac7e0cffe96d4aa2a4ee848ad59136032aa7681714de9"
     }
   }
 }

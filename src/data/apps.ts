@@ -79,6 +79,16 @@ export const apps: App[] = [
       { image: shot('lectio'), caption: 'Biblioteca', alt: 'Biblioteca de Lectio con cinco libros y la tarjeta para continuar leyendo.' },
       { image: shot('lectio-lectura'), caption: 'Leyendo', alt: 'Primera página de Don Quijote de la Mancha, con las páginas que quedan del capítulo.' },
     ],
+    desktop: {
+      summary: 'Tu biblioteca en grande, con una o dos páginas a la vez. Lee los mismos formatos y abre la copia de seguridad del móvil, con tus notas y por dónde ibas.',
+      needs: 'En los PDF no se puede subrayar ni buscar, y no sirve para cómics ni otros EPUB de maquetación fija. En Linux, leer en voz alta necesita Speech Dispatcher (spd-say).',
+      shots: [
+        { image: shot('lectio-pc'), caption: 'Biblioteca', alt: 'Lectio en el ordenador: ocho libros con sus portadas, dos de ellos empezados.' },
+        { image: shot('lectio-pc-leer'), caption: 'Leyendo', alt: 'Un libro abierto a dos páginas y, abajo, el capítulo y la posición.' },
+        { image: shot('lectio-pc-notas'), caption: 'Notas', alt: 'Una frase subrayada en verde y, a la derecha, el marcador y la nota de esa frase.' },
+        { image: shot('lectio-pc-estadisticas'), caption: 'Estadísticas', alt: 'Minutos leídos hoy, seis días seguidos y una gráfica de puntos de la semana.' },
+      ],
+    },
   },
   {
     id: 'gastos',
@@ -99,8 +109,19 @@ export const apps: App[] = [
       { image: shot('gastos-banco-resumen'), caption: 'Resumen del banco', alt: 'Resumen del banco en noviembre, con ingresos, ahorro, saldo y categorías.' },
       { image: shot('gastos-calendario'), caption: 'Calendario', alt: 'Calendario de noviembre: el punto de cada día crece con el gasto.' },
     ],
-    needs: 'Necesita un proyecto de Supabase tuyo, que es gratuito, y un ordenador para instalarla.',
+    needs: 'Necesita un proyecto de Supabase tuyo, que es gratuito, y, en Android, un ordenador para instalarla.',
     adb: true,
+    desktop: {
+      summary: 'Los mismos gastos que en el móvil: entra con tu cuenta y lo que apuntes en un sitio aparece en el otro. El Excel del banco se importa sin sacarlo del ordenador.',
+      needs: 'En el ordenador no hay avisos de Google Wallet, widgets ni bloqueo con huella.',
+      shots: [
+        { image: shot('gastos-pc'), caption: 'El mes', alt: 'Gastos en el ordenador: 287,08 euros en noviembre y los gastos de cada día.' },
+        { image: shot('gastos-pc-resumen'), caption: 'Resumen', alt: 'Gasto de los últimos seis meses en columnas de puntos, y el reparto por categorías.' },
+        { image: shot('gastos-pc-banco'), caption: 'Movimientos del banco', alt: 'Movimientos del banco agrupados por categoría, con la regla que los ha clasificado.' },
+        { image: shot('gastos-pc-banco-resumen'), caption: 'Resumen del banco', alt: 'Ingresos, ahorro y saldo del mes y, a la derecha, el detalle de Supermercado.' },
+        { image: shot('gastos-pc-calendario'), caption: 'Calendario', alt: 'Calendario de noviembre: el punto de cada día crece con el gasto.' },
+      ],
+    },
   },
   {
     id: 'vinilo',

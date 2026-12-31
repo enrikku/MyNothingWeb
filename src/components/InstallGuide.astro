@@ -13,7 +13,7 @@ const hasDesktop = desktopRelease(app.id) !== undefined;
 
 <section class="guide" id="instalar">
   <div>
-    <h2>{app.adb ? 'Instalar por ADB' : hasDesktop ? 'Instalar en Android' : 'Instalar'}</h2>
+    <h2>{`Instalar${hasDesktop ? ' en Android' : ''}${app.adb ? ' por ADB' : ''}`}</h2>
     {
       app.adb && (
         <p class="lead">
