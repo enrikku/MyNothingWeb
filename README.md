@@ -26,7 +26,7 @@ la web enlaza a ellas. Para publicar una versión nueva:
 
 ## Windows y Linux
 
-Explorer, Vinilo y Surco están también en [MyNothingDesktop](https://github.com/enrikku/MyNothingDesktop), con sus propias versiones, y
+Explorer, Vinilo, Surco y Pliego están también en [MyNothingDesktop](https://github.com/enrikku/MyNothingDesktop), con sus propias versiones, y
 Tareas solo está allí. Cuando
 haya una Release allí, `npm run desktop` copia sus paquetes a una de aquí (`desktop-v0.1.0`…) y los anota en `src/data/desktop.json`.
 Después, commit y push. Si ese archivo está vacío (`{}`), la web solo habla de Android.

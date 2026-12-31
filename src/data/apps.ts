@@ -125,13 +125,14 @@ export const apps: App[] = [
       { image: shot('vinilo-ecualizador'), caption: 'Ecualizador', alt: 'Ecualizador con cinco bandas y refuerzo de graves.' },
     ],
     desktop: {
-      summary: 'La música del ordenador, con listas, cola, letras, ecualizador de diez bandas y temporizador.',
+      summary: 'La música del ordenador, con listas, cola, letras, ecualizador de diez bandas y temporizador. También tiene las listas que se hacen solas, puede igualar el volumen y abre la copia de seguridad del móvil.',
       needs: 'Entre canción y canción puede haber un corte muy breve.',
       linux: 'Hace falta VLC para reproducir.',
       shots: [
         { image: shot('vinilo-pc'), caption: 'Canciones', alt: 'Vinilo en el ordenador: siete canciones y, abajo, los controles de la que suena.' },
         { image: shot('vinilo-pc-letra'), caption: 'Letra', alt: 'Carátula y letra de Marea baja, con la línea que suena resaltada.' },
         { image: shot('vinilo-pc-artista'), caption: 'Un artista', alt: 'Página de Lucía Ferrer, con dos álbumes y sus canciones.' },
+        { image: shot('vinilo-pc-mas-escuchadas'), caption: 'Más escuchadas', alt: 'La lista de las canciones más escuchadas, que se hace sola.' },
         { image: shot('vinilo-pc-ecualizador'), caption: 'Ecualizador', alt: 'Ecualizador de diez bandas con el ajuste Rock.' },
       ],
     },
@@ -222,6 +223,14 @@ export const apps: App[] = [
       { image: shot('pliego-nota'), caption: 'Una nota', alt: 'La nota Viaje a Lisboa, con encabezados, una lista y una cita.' },
       { image: shot('pliego-editar'), caption: 'Escribiendo', alt: 'La misma nota mientras se edita, con los botones de casilla, punto y encabezado.' },
     ],
+    desktop: {
+      summary: 'La lista y la nota, a la vez. Si sincronizas la carpeta con el móvil, tienes las mismas notas en los dos.',
+      needs: 'Pliego no sincroniza nada: de eso se encarga la app que uses para esa carpeta. En el ordenador no hay widget, y borrar una nota es definitivo.',
+      shots: [
+        { image: shot('pliego-pc'), caption: 'Una nota', alt: 'Pliego en el ordenador: la lista de notas a la izquierda y, a la derecha, la nota Lisboa con casillas, listas y una cita.' },
+        { image: shot('pliego-pc-versiones'), caption: 'Dos versiones', alt: 'Aviso de que otra app había cambiado la nota Compra, y las dos versiones guardadas en la lista.' },
+      ],
+    },
   },
   {
     id: 'iconpack',

@@ -1,54 +1,67 @@
 {
   "explorer": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "windows": {
-      "file": "explorer-0.2.0-win-x64.zip",
-      "bytes": 113503464,
-      "sha256": "09092cac08bd79bed29759192044b774aab51de1b479dc0172634f0853b7571d"
+      "file": "explorer-0.3.0-win-x64.zip",
+      "bytes": 113508460,
+      "sha256": "50a89958c3766540faf83b84171c7424d7da577d0685e8e2088f57114d9ad1c6"
     },
     "linux": {
-      "file": "explorer-0.2.0-linux-x64.tar.gz",
-      "bytes": 65543015,
-      "sha256": "02321a8cdfdf30e845314cda10f0fbaefd9176047a47fcbfda508f12bf87a9de"
+      "file": "explorer-0.3.0-linux-x64.tar.gz",
+      "bytes": 65542532,
+      "sha256": "dd49f1a699baca29d6db2750ed93f3bba30e9769a892a82eea97736b882ee7ff"
     }
   },
   "vinilo": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "windows": {
-      "file": "vinilo-0.2.0-win-x64.zip",
-      "bytes": 94078137,
-      "sha256": "93fc6e1a5d7103854b727fe53a63264fc7758236080b2c7aaea897a0cc7cc55a"
+      "file": "vinilo-0.3.0-win-x64.zip",
+      "bytes": 94116738,
+      "sha256": "8e9aade96dd1881e59d1c2a196f9cabbb0545587505e2af9498bf9a71ebb8389"
     },
     "linux": {
-      "file": "vinilo-0.2.0-linux-x64.tar.gz",
-      "bytes": 45710474,
-      "sha256": "6c8a6dc215436110392c718825717aeae008538ceebff1a9a43cf359840c96e0"
+      "file": "vinilo-0.3.0-linux-x64.tar.gz",
+      "bytes": 45742375,
+      "sha256": "cfeba97b8f2fa776dcc6efc76458c655a728cb5af039d685a8721b3ce6480f2c"
     }
   },
   "surco": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "windows": {
-      "file": "surco-0.2.0-win-x64.zip",
-      "bytes": 45671229,
-      "sha256": "fdfee984981d2fd2f85a6d411a0d887612917d2e5a932c66cc2ca4bfaf2bb088"
+      "file": "surco-0.3.0-win-x64.zip",
+      "bytes": 45673281,
+      "sha256": "7168c4e2f12fd8c00884728e2c496a13c911d03dc25ae7632589d947baf9acd8"
     },
     "linux": {
-      "file": "surco-0.2.0-linux-x64.tar.gz",
-      "bytes": 45435856,
-      "sha256": "5c78a0e98eb8193a02b5e2b3baf763e4df49aaeda8d92893147ae0404d37c445"
+      "file": "surco-0.3.0-linux-x64.tar.gz",
+      "bytes": 45432817,
+      "sha256": "891c182d34e6788fc5b93c368025dcdd408964be9a6cb7e5b2f897eeb34d1ebd"
     }
   },
   "tareas": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "windows": {
-      "file": "tareas-0.2.0-win-x64.zip",
-      "bytes": 45638809,
-      "sha256": "10a791a0f9ce49d18b19db1b659bba481174e332ec76fd3697a20d92d5d777b8"
+      "file": "tareas-0.3.0-win-x64.zip",
+      "bytes": 45640841,
+      "sha256": "ce1879b4d7727b1fddbd7c6400c17869151271d6b4e0dfb807b6ced4560be3d8"
     },
     "linux": {
-      "file": "tareas-0.2.0-linux-x64.tar.gz",
-      "bytes": 45403392,
-      "sha256": "ac88b1e180a5a6eb56cbba10dba15d17bb4d74db66c0cfa8b3f629290fdad6ef"
+      "file": "tareas-0.3.0-linux-x64.tar.gz",
+      "bytes": 45408856,
+      "sha256": "baf5df68bf2b58bf4ef78b4325b83aa2a1c834d0d1629d2df969241e266bf592"
+    }
+  },
+  "pliego": {
+    "version": "0.3.0",
+    "windows": {
+      "file": "pliego-0.3.0-win-x64.zip",
+      "bytes": 45549665,
+      "sha256": "a47d81eadaf579c4bfc781da015eb613d17c421de0ae2c31ce040a87686979e4"
+    },
+    "linux": {
+      "file": "pliego-0.3.0-linux-x64.tar.gz",
+      "bytes": 45322075,
+      "sha256": "f5a7614fb844893c2b553b315b25a47b66edb6837fa08c9a618fe1195619ab55"
     }
   }
 }

@@ -1,65 +1,65 @@
 {
   "explorer": {
-    "file": "explorer-1.0.1.apk",
-    "version": "1.0.1",
-    "bytes": 9555285,
-    "sha256": "f72f2e8ed4c9af8debe07cae1bfca574b5fb43ded1ef78980d279450ac31edbb",
-    "date": "2026-12-21"
+    "file": "explorer-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 9537149,
+    "sha256": "52c4fc726096ba8f18f2cd74a075f124177943ad47155c19a2076edc68d92e2e",
+    "date": "2026-12-31"
   },
   "lectio": {
-    "file": "lectio-1.0.1.apk",
-    "version": "1.0.1",
-    "bytes": 27726962,
-    "sha256": "ca7906246a49caa13a774d537578af4dcc40692c07396ae821a94e1f04d83464",
-    "date": "2026-12-21"
+    "file": "lectio-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 27725066,
+    "sha256": "1741c2b2da3e5efe107ada350f92d42cdcc40edcc03d08d983058c9ab9726dd5",
+    "date": "2026-12-31"
   },
   "gastos": {
-    "file": "gastos-1.0.1.apk",
-    "version": "1.0.1",
-    "bytes": 5140056,
-    "sha256": "c8bc0c464a4bb157b902ac519e960b73762167bdb670e7a14e9651aa27774248",
-    "date": "2026-12-21"
+    "file": "gastos-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 5138128,
+    "sha256": "5d5b256076577a4127ae05b85075e3862f4d8e0ef6a18021bbab09abe245da7a",
+    "date": "2026-12-31"
   },
   "vinilo": {
-    "file": "vinilo-1.0.3.apk",
-    "version": "1.0.3",
-    "bytes": 5717004,
-    "sha256": "397664a35cd8cda5ce9327c940ea6dd09be100963c51780e1cec85e49f43e1b5",
+    "file": "vinilo-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 5714576,
+    "sha256": "a4f39c30f16f2e456cb003de1a9ea7eb1775a8db13761b1c6ac8602056e35977",
     "date": "2026-12-31"
   },
   "surco": {
-    "file": "surco-1.0.1.apk",
-    "version": "1.0.1",
-    "bytes": 58576386,
-    "sha256": "6f0ecbe459750d14d9d16d8d9bbe3654c68bbd65449d49992a605d99329d8d10",
-    "date": "2026-12-21"
+    "file": "surco-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 58571674,
+    "sha256": "500b4d4ee3245f30ef8ee47c8ab41947ccfb7f3756bbd070e684ef7738d58311",
+    "date": "2026-12-31"
   },
   "criba": {
-    "file": "criba-1.0.1.apk",
-    "version": "1.0.1",
-    "bytes": 3891589,
-    "sha256": "9d066aadcb3dafd4cd50ec88be7f1052ebc47b0e6d385b7c1ba2d1dc167e829c",
-    "date": "2026-12-21"
+    "file": "criba-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 3873285,
+    "sha256": "1b4d84488b4f10c6a03e721e1b7e5775848c5aaaaf9deca0bc3a74f956fec25b",
+    "date": "2026-12-31"
   },
   "huella": {
-    "file": "huella-1.0.2.apk",
-    "version": "1.0.2",
-    "bytes": 3836927,
-    "sha256": "855eb9b1718c7603ebc6af37e6580baab2a4768321c84cabfb23d2cbc9434a0a",
-    "date": "2026-12-23"
+    "file": "huella-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 3834747,
+    "sha256": "dd28cdb37233327f9794700d266ece1104c80976af7e9d87242c7d76eb16c9d9",
+    "date": "2026-12-31"
   },
   "pliego": {
-    "file": "pliego-1.0.3.apk",
-    "version": "1.0.3",
-    "bytes": 4039462,
-    "sha256": "8517a6cc3781c86fc091b71e614a4bc6caf0c0ba127c791b9d1cb3bfae2152c0",
+    "file": "pliego-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 4037034,
+    "sha256": "fc0bb04532ff84f47ecb20201f84e189662449927649b6a4e1bdea0036c4d4c6",
     "date": "2026-12-31"
   },
   "iconpack": {
-    "file": "lacre-1.0.1.apk",
-    "version": "1.0.1",
-    "bytes": 2697415,
-    "sha256": "7ae8cc2d0d5f96081923610d245ced06a30a888100adb8a00e03f605c2926783",
-    "date": "2026-12-21"
+    "file": "lacre-1.0.4.apk",
+    "version": "1.0.4",
+    "bytes": 2697319,
+    "sha256": "91a7813436c23bc968b31f0d8c055dd57b50740849580aacb166bc66241f9311",
+    "date": "2026-12-31"
   }
 }
